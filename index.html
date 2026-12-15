@@ -6,7 +6,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description" content="ParkEase - Smart Parking Management and Online Parking Reservation System">
+
     <title>ParkEase - Smart Parking</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Load saved theme before page displays -->
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem("theme");
+
+                if (savedTheme === "light" || savedTheme === "dark") {
+                    document.documentElement.setAttribute("data-theme", savedTheme);
+                }
+            } catch (error) {}
+        })();
+    </script>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -15,37 +35,61 @@
 
     <!-- NAVBAR -->
     <header class="header">
+
         <nav class="navbar container">
 
+            <!-- LOGO -->
             <a href="#home" class="logo">
-                <span class="logo-icon">P</span>
-                Park<span>Ease</span>
+
+                <img src="img/Dark.png"
+                     class="light-logo"
+                     alt="ParkEase Logo">
+
+                <img src="img/Light.png"
+                     class="dark-logo"
+                     alt="ParkEase Logo">
+
             </a>
 
-            <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">
+            <!-- MOBILE MENU -->
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    type="button"
+                    aria-label="Open menu"
+                    aria-expanded="false">
                 ☰
             </button>
 
+            <!-- NAV LINKS -->
             <div class="nav-links" id="nav-links">
+
                 <a href="#home">Home</a>
                 <a href="#about">About</a>
                 <a href="#features">Features</a>
                 <a href="#parking">Parking</a>
                 <a href="#pricing">Pricing</a>
                 <a href="#contact">Contact</a>
+
             </div>
 
+            <!-- NAV ACTIONS -->
             <div class="nav-actions">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+
+                <button class="theme-toggle"
+                        id="theme-toggle"
+                        type="button"
+                        aria-label="Switch to dark mode">
                     🌙
                 </button>
 
                 <a href="#booking" class="btn btn-primary nav-book">
                     Book Now
                 </a>
+
             </div>
 
         </nav>
+
     </header>
 
 
@@ -56,7 +100,9 @@
 
         <div class="container hero-content">
 
-            <span class="hero-label">SMART PARKING SOLUTION</span>
+            <span class="hero-label">
+                SMART PARKING SOLUTION
+            </span>
 
             <h1>
                 Find Your Perfect
@@ -70,11 +116,19 @@
             </p>
 
             <div class="hero-buttons">
-                <a href="#booking" class="btn btn-primary">Book Your Slot</a>
-                <a href="#about" class="btn btn-outline">Learn More</a>
+
+                <a href="#booking" class="btn btn-primary">
+                    Book Your Slot
+                </a>
+
+                <a href="#about" class="btn btn-outline">
+                    Learn More
+                </a>
+
             </div>
 
             <div class="hero-stats">
+
                 <div>
                     <h3>500+</h3>
                     <p>Parking Spaces</p>
@@ -89,9 +143,11 @@
                     <h3>24/7</h3>
                     <p>Availability</p>
                 </div>
+
             </div>
 
         </div>
+
     </section>
 
 
@@ -101,14 +157,18 @@
         <div class="container about-grid">
 
             <div class="about-image">
+
                 <img
                     src="https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=1000&q=85"
                     alt="Parking area">
+
             </div>
 
             <div class="about-content">
 
-                <span class="section-label">ABOUT PARKEASE</span>
+                <span class="section-label">
+                    ABOUT PARKEASE
+                </span>
 
                 <h2>Parking Made Simple and Smart</h2>
 
@@ -123,10 +183,12 @@
                 </p>
 
                 <ul class="about-list">
+
                     <li>✓ Easy online parking reservation</li>
                     <li>✓ Parking availability demo</li>
                     <li>✓ Secure parking experience</li>
                     <li>✓ Simple booking management</li>
+
                 </ul>
 
                 <a href="#features" class="btn btn-primary">
@@ -136,6 +198,7 @@
             </div>
 
         </div>
+
     </section>
 
 
@@ -150,7 +213,9 @@
 
                 <h2>Why Choose ParkEase?</h2>
 
-                <p>Everything you need for a better parking experience.</p>
+                <p>
+                    Everything you need for a better parking experience.
+                </p>
 
             </div>
 
@@ -183,6 +248,7 @@
             </div>
 
         </div>
+
     </section>
 
 
@@ -193,7 +259,9 @@
 
             <div class="section-heading">
 
-                <span class="section-label">PARKING AVAILABILITY</span>
+                <span class="section-label">
+                    PARKING AVAILABILITY
+                </span>
 
                 <h2>Select Your Parking Slot</h2>
 
@@ -201,6 +269,7 @@
 
             </div>
 
+            <!-- PARKING SUMMARY -->
             <div class="parking-summary">
 
                 <div class="summary-card">
@@ -222,13 +291,14 @@
                 <div class="summary-card">
                     <span class="closed-dot"></span>
                     <div>
-                        <h3>1</h3>
+                        <h3 id="closed-count">1</h3>
                         <p>Closed</p>
                     </div>
                 </div>
 
             </div>
 
+            <!-- PARKING SLOTS -->
             <div class="parking-lot">
 
                 <button type="button" class="parking-slot available" data-slot="A1">A1</button>
@@ -248,18 +318,22 @@
 
             </div>
 
+            <!-- LEGEND -->
             <div class="parking-legend">
+
                 <span><i class="available-dot"></i> Available</span>
                 <span><i class="occupied-dot"></i> Occupied</span>
                 <span><i class="closed-dot"></i> Closed</span>
                 <span><i class="selected-dot"></i> Selected</span>
+
             </div>
 
-            <p id="selected-message" class="selected-message">
+            <p id="selected-message" class="selected-message" role="status">
                 Select an available parking slot.
             </p>
 
         </div>
+
     </section>
 
 
@@ -274,7 +348,9 @@
 
                 <h2>Book Your Parking Slot</h2>
 
-                <p>Enter your details to reserve your parking space.</p>
+                <p>
+                    Enter your details to reserve your parking space.
+                </p>
 
             </div>
 
@@ -285,7 +361,8 @@
                     <div class="form-group">
                         <label for="customer-name">Full Name</label>
                         <input type="text" id="customer-name"
-                            placeholder="Enter your name" required>
+                            placeholder="Enter your name"
+                            minlength="2" required>
                     </div>
 
                     <div class="form-group">
@@ -328,9 +405,14 @@
                     </div>
 
                     <div class="form-group full-width">
-                        <label for="selected-slot">Selected Parking Slot</label>
-                        <input type="text" id="selected-slot"
-                            placeholder="Select a slot above" readonly required>
+                        <label for="selected-slot">
+                            Selected Parking Slot
+                        </label>
+
+                        <input type="text"
+                            id="selected-slot"
+                            placeholder="Select a slot above"
+                            readonly required>
                     </div>
 
                 </div>
@@ -339,11 +421,14 @@
                     Confirm Booking
                 </button>
 
-                <p id="booking-message" class="booking-message"></p>
+                <p id="booking-message"
+                   class="booking-message"
+                   role="status"></p>
 
             </form>
 
         </div>
+
     </section>
 
 
@@ -420,6 +505,7 @@
             </div>
 
         </div>
+
     </section>
 
 
@@ -481,19 +567,21 @@
                         placeholder="Your Email" required>
 
                     <textarea id="contact-message"
-                        placeholder="Your Message" rows="5" required></textarea>
+                        placeholder="Your Message"
+                        rows="5" required></textarea>
 
                     <button type="submit" class="btn btn-primary">
                         Send Message
                     </button>
 
-                    <p id="contact-status"></p>
+                    <p id="contact-status" role="status"></p>
 
                 </form>
 
             </div>
 
         </div>
+
     </section>
 
 
@@ -503,30 +591,40 @@
         <div class="container footer-content">
 
             <div>
+
                 <a href="#home" class="logo footer-logo">
                     <span class="logo-icon">P</span>
                     Park<span>Ease</span>
                 </a>
 
                 <p>Smart parking for a smarter journey.</p>
+
             </div>
 
             <div class="footer-links">
+
                 <a href="#home">Home</a>
                 <a href="#about">About</a>
                 <a href="#features">Features</a>
                 <a href="#contact">Contact</a>
+
             </div>
 
         </div>
 
         <div class="copyright">
-            <p>© <span id="year"></span> ParkEase. All Rights Reserved.</p>
+
+            <p>
+                © <span id="year"></span>
+                ParkEase. All Rights Reserved.
+            </p>
+
         </div>
 
     </footer>
 
-    <!-- JAVASCRIPT: Load after HTML -->
+
+    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>
