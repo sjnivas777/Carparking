@@ -1,11 +1,46 @@
 
 <!DOCTYPE html>
-<html lang="en" suppressHydrationWarning>
-  <body>
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-      {children}
-    </ThemeProvider></body> 
-    
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <title>SK Parking</title>
+  <meta name="description" content="SK - Smart Parking Management and Online Parking Reservation System">
+
+  <!-- Theme initialization -->
+  <script>
+    (function () {
+      try {
+        const theme = localStorage.getItem("sk-theme");
+        document.documentElement.setAttribute(
+          "data-theme",
+          theme === "light" ? "light" : "dark"
+        );
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- JavaScript: load only once -->
+  <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+  
+
+
+<header class="header">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
