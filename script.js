@@ -3,7 +3,7 @@
   "use strict";
 
   // ==========================================
-  // SK PARKING - JAVASCRIPT
+  // SK PARKING - COMPLETE JAVASCRIPT
   // ==========================================
 
   const root = document.documentElement;
@@ -15,7 +15,7 @@
   function setTheme(theme) {
     const selectedTheme = theme === "light" ? "light" : "dark";
 
-    root.dataset.theme = selectedTheme;
+    root.setAttribute("data-theme", selectedTheme);
 
     if (themeBtn) {
       themeBtn.textContent = selectedTheme === "dark" ? "☀️" : "🌙";
@@ -31,7 +31,7 @@
     try {
       localStorage.setItem("sk-theme", selectedTheme);
     } catch (error) {
-      console.warn("Theme storage unavailable");
+      console.warn("Theme storage unavailable:", error);
     }
   }
 
@@ -44,19 +44,17 @@
       savedTheme = storedTheme;
     }
   } catch (error) {
-    console.warn("Unable to load theme");
+    console.warn("Unable to load saved theme:", error);
   }
 
   setTheme(savedTheme);
 
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
-      const currentTheme = root.dataset.theme;
-
+      const currentTheme = root.getAttribute("data-theme");
       setTheme(currentTheme === "dark" ? "light" : "dark");
     });
   }
-
 
   // ---------- MOBILE MENU ----------
 
@@ -68,7 +66,7 @@
       const isOpen = navLinks.classList.toggle("open");
 
       menuBtn.setAttribute("aria-expanded", String(isOpen));
-
+      menuBtn.textContent = isOpen ? "✕" : "☰";
       menuBtn.setAttribute(
         "aria-label",
         isOpen ? "Close menu" : "Open menu"
@@ -79,11 +77,11 @@
       if (event.target.closest("a")) {
         navLinks.classList.remove("open");
         menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
         menuBtn.setAttribute("aria-label", "Open menu");
       }
     });
   }
-
 
   // ---------- PARKING DATA ----------
 
@@ -92,12 +90,10 @@
     ["A2", "occupied"],
     ["A3", "available"],
     ["A4", "available"],
-
     ["B1", "available"],
     ["B2", "available"],
     ["B3", "occupied"],
     ["B4", "available"],
-
     ["C1", "available"],
     ["C2", "occupied"],
     ["C3", "available"],
@@ -109,7 +105,6 @@
   const lot = document.getElementById("parking-lot");
   const slotInput = document.getElementById("selected-slot");
   const selectedMsg = document.getElementById("selected-message");
-
 
   // ---------- 3D GARAGE ----------
 
@@ -133,25 +128,20 @@
 
       bay.className =
         "bay " +
-        (
-          slot[1] === "available"
-            ? "free"
-            : slot[1] === "closed"
-              ? "closed"
-              : ""
-        );
+        (slot[1] === "available"
+          ? "free"
+          : slot[1] === "closed"
+            ? "closed"
+            : "");
 
       floor.appendChild(bay);
 
       if (slot[1] === "occupied") {
         const car = document.createElement("div");
-
         car.className = "car";
-
         car.style.animationDelay = (-index * 0.4) + "s";
 
         const color = colors[index % colors.length];
-
         const layers = 9;
 
         for (let k = 0; k < layers; k++) {
@@ -160,13 +150,9 @@
           layer.className =
             "layer" + (k === layers - 1 ? " top" : "");
 
-          layer.style.transform =
-            "translateZ(" + (k * 3) + "px)";
-
-          layer.style.background =
-            k === layers - 1
-              ? "linear-gradient(145deg," + color + ",#ffffff)"
-              : "color-mix(in srgb," + color + " " + (45 + k * 4) + "%,#000)";
+          layer.style.transform = "translateZ(" + (k * 3) + "px)";
+          layer.style.background = color;
+          layer.style.opacity = String(0.45 + k * 0.06);
 
           car.appendChild(layer);
         }
@@ -175,7 +161,6 @@
       }
     });
   }
-
 
   // ---------- PARKING SLOT RENDER ----------
 
@@ -203,15 +188,8 @@
       btn.textContent = id;
       btn.dataset.slot = id;
 
-      btn.setAttribute(
-        "aria-label",
-        id + ", " + status
-      );
-
-      btn.setAttribute(
-        "aria-pressed",
-        String(selected === id)
-      );
+      btn.setAttribute("aria-label", id + ", " + status);
+      btn.setAttribute("aria-pressed", String(selected === id));
 
       if (status !== "available") {
         btn.disabled = true;
@@ -224,21 +202,12 @@
     const occupiedCount = document.getElementById("occupied-count");
     const closedCount = document.getElementById("closed-count");
 
-    if (availableCount) {
-      availableCount.textContent = counts.available;
-    }
-
-    if (occupiedCount) {
-      occupiedCount.textContent = counts.occupied;
-    }
-
-    if (closedCount) {
-      closedCount.textContent = counts.closed;
-    }
+    if (availableCount) availableCount.textContent = counts.available;
+    if (occupiedCount) occupiedCount.textContent = counts.occupied;
+    if (closedCount) closedCount.textContent = counts.closed;
 
     renderGarage();
   }
-
 
   if (lot) {
     lot.addEventListener("click", function (event) {
@@ -246,10 +215,9 @@
 
       if (!btn || btn.disabled) return;
 
-      selected =
-        selected === btn.dataset.slot
-          ? null
-          : btn.dataset.slot;
+      selected = selected === btn.dataset.slot
+        ? null
+        : btn.dataset.slot;
 
       if (slotInput) {
         slotInput.value = selected || "";
@@ -267,13 +235,11 @@
 
   renderLot();
 
-
   // ---------- GARAGE POINTER ANIMATION ----------
 
   const scene = document.getElementById("scene");
 
-  if (scene && window.matchMedia("(pointer:fine)").matches) {
-
+  if (scene && window.matchMedia("(pointer: fine)").matches) {
     scene.addEventListener("pointermove", function (event) {
       const rect = scene.getBoundingClientRect();
 
@@ -297,26 +263,17 @@
     });
   }
 
-
   // ---------- FEATURE CARD TILT ----------
 
   document.querySelectorAll("[data-tilt]").forEach(function (card) {
-
     card.addEventListener("pointermove", function (event) {
       const rect = card.getBoundingClientRect();
 
       const x = (event.clientX - rect.left) / rect.width - 0.5;
       const y = (event.clientY - rect.top) / rect.height - 0.5;
 
-      card.style.setProperty(
-        "--ry",
-        (x * 10).toFixed(2) + "deg"
-      );
-
-      card.style.setProperty(
-        "--rx",
-        (y * -10).toFixed(2) + "deg"
-      );
+      card.style.setProperty("--ry", (x * 10).toFixed(2) + "deg");
+      card.style.setProperty("--rx", (y * -10).toFixed(2) + "deg");
     });
 
     card.addEventListener("pointerleave", function () {
@@ -324,7 +281,6 @@
       card.style.setProperty("--ry", "0deg");
     });
   });
-
 
   // ---------- BOOKING FORM ----------
 
@@ -335,9 +291,9 @@
   function localISODate(date) {
     const offset = date.getTimezoneOffset() * 60000;
 
-    return new Date(
-      date.getTime() - offset
-    ).toISOString().slice(0, 10);
+    return new Date(date.getTime() - offset)
+      .toISOString()
+      .slice(0, 10);
   }
 
   if (dateInput) {
@@ -348,12 +304,12 @@
     bookingForm.addEventListener("submit", function (event) {
       event.preventDefault();
 
-      const name = document.getElementById("customer-name").value.trim();
-      const email = document.getElementById("customer-email").value.trim();
-      const vehicle = document.getElementById("vehicle-number").value.trim();
-      const type = document.getElementById("vehicle-type").value;
-      const date = dateInput ? dateInput.value : "";
-      const hours = document.getElementById("booking-hours").value;
+      const name = document.getElementById("customer-name")?.value.trim() || "";
+      const email = document.getElementById("customer-email")?.value.trim() || "";
+      const vehicle = document.getElementById("vehicle-number")?.value.trim() || "";
+      const type = document.getElementById("vehicle-type")?.value || "";
+      const date = dateInput?.value || "";
+      const hours = document.getElementById("booking-hours")?.value || "";
 
       let problem = "";
 
@@ -367,7 +323,7 @@
         problem = "Please choose a vehicle type.";
       } else if (!date) {
         problem = "Please choose a booking date.";
-      } else if (date < dateInput.min) {
+      } else if (dateInput && date < dateInput.min) {
         problem = "Please choose today or a future date.";
       } else if (!hours) {
         problem = "Please choose a duration.";
@@ -376,8 +332,10 @@
       }
 
       if (problem) {
-        bookingMsg.className = "booking-message error";
-        bookingMsg.textContent = problem;
+        if (bookingMsg) {
+          bookingMsg.className = "booking-message error";
+          bookingMsg.textContent = problem;
+        }
         return;
       }
 
@@ -394,21 +352,20 @@
 
       selected = null;
 
-      if (slotInput) {
-        slotInput.value = "";
-      }
+      if (slotInput) slotInput.value = "";
 
       if (selectedMsg) {
         selectedMsg.textContent =
           "Slot " + bookedSlot + " is now reserved for you.";
       }
 
-      bookingMsg.className = "booking-message";
-
-      bookingMsg.textContent =
-        "Booked slot " + bookedSlot +
-        " for " + hours + " hour(s) on " + date +
-        ". Reference " + reference + ".";
+      if (bookingMsg) {
+        bookingMsg.className = "booking-message";
+        bookingMsg.textContent =
+          "Booked slot " + bookedSlot +
+          " for " + hours + " hour(s) on " + date +
+          ". Reference " + reference + ".";
+      }
 
       bookingForm.reset();
 
@@ -419,7 +376,6 @@
       renderLot();
     });
   }
-
 
   // ---------- CONTACT FORM ----------
 
@@ -432,20 +388,23 @@
       const status = document.getElementById("contact-status");
 
       if (!contactForm.checkValidity()) {
-        status.style.color = "var(--danger)";
-        status.textContent =
-          "Please fill in all fields with valid details.";
+        if (status) {
+          status.style.color = "var(--danger)";
+          status.textContent =
+            "Please fill in all fields with valid details.";
+        }
         return;
       }
 
-      status.style.color = "";
-      status.textContent =
-        "Thanks! Our team will get back to you shortly.";
+      if (status) {
+        status.style.color = "";
+        status.textContent =
+          "Thanks! Our team will get back to you shortly.";
+      }
 
       contactForm.reset();
     });
   }
-
 
   // ---------- FOOTER YEAR ----------
 

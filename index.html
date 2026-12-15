@@ -1,18 +1,15 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <title>SK Parking</title>
-
   <meta name="description" content="SK - Smart Parking Management and Online Parking Reservation System">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="./style.css">
-<script src="./script.js" defer></script>
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
@@ -30,9 +27,8 @@
       <img src="./img/Light.png" class="logo-img dark-logo" alt="SK Parking logo">
     </a>
 
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
-      ☰
-    </button>
+    <button class="menu-toggle" id="menu-toggle" type="button"
+      aria-label="Open menu" aria-expanded="false">☰</button>
 
     <div class="nav-links" id="nav-links">
       <a href="#home">Home</a>
@@ -44,7 +40,8 @@
     </div>
 
     <div class="nav-actions">
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">☀️</button>
+      <button class="theme-toggle" id="theme-toggle" type="button"
+        aria-label="Switch to light mode">☀️</button>
       <a href="#booking" class="btn btn-primary nav-book">Book Now</a>
     </div>
 
@@ -73,20 +70,9 @@
         </div>
 
         <div class="hero-stats">
-          <div>
-            <h3>500+</h3>
-            <p>Parking Spaces</p>
-          </div>
-
-          <div>
-            <h3>10K+</h3>
-            <p>Happy Users</p>
-          </div>
-
-          <div>
-            <h3>24/7</h3>
-            <p>Availability</p>
-          </div>
+          <div><h3>500+</h3><p>Parking Spaces</p></div>
+          <div><h3>10K+</h3><p>Happy Users</p></div>
+          <div><h3>24/7</h3><p>Availability</p></div>
         </div>
       </div>
 
@@ -95,7 +81,6 @@
           <div class="plate"></div>
           <div class="floor" id="floor"></div>
         </div>
-
         <div class="float-tag t1">Bay <b>B2</b> free now</div>
         <div class="float-tag t2">Live availability</div>
       </div>
@@ -116,17 +101,10 @@
       <div class="about-content">
         <span class="eyebrow">About SK</span>
 
-        <h2 style="font-size:clamp(30px,4vw,44px);margin-bottom:18px">
-          Parking Made Simple and Smart
-        </h2>
+        <h2 class="about-title">Parking Made Simple and Smart</h2>
 
-        <p>
-          SK is a smart parking management platform designed to make parking easier and faster.
-        </p>
-
-        <p>
-          Find available parking spaces, reserve your spot and manage your bookings conveniently.
-        </p>
+        <p>SK is a smart parking management platform designed to make parking easier and faster.</p>
+        <p>Find available parking spaces, reserve your spot and manage your bookings conveniently.</p>
 
         <ul class="about-list">
           <li>Easy online parking reservation</li>
@@ -209,32 +187,22 @@
         </div>
 
         <div class="parking-summary">
-
           <div class="summary-card">
             <span class="dot available"></span>
-            <div>
-              <h3 id="available-count">0</h3>
-              <p>Available</p>
-            </div>
+            <div><h3 id="available-count">0</h3><p>Available</p></div>
           </div>
 
           <div class="summary-card">
             <span class="dot occupied"></span>
-            <div>
-              <h3 id="occupied-count">0</h3>
-              <p>Occupied</p>
-            </div>
+            <div><h3 id="occupied-count">0</h3><p>Occupied</p></div>
           </div>
 
           <div class="summary-card">
             <span class="dot closed"></span>
-            <div>
-              <h3 id="closed-count">0</h3>
-              <p>Closed</p>
-            </div>
+            <div><h3 id="closed-count">0</h3><p>Closed</p></div>
           </div>
-
         </div>
+
       </div>
     </div>
   </section>
@@ -250,12 +218,11 @@
       </div>
 
       <form class="booking-form" id="booking-form" novalidate>
-
         <div class="form-grid">
 
           <div class="form-group">
             <label for="customer-name">Full Name</label>
-            <input type="text" id="customer-name" placeholder="Enter your name" minlength="2" required>
+            <input type="text" id="customer-name" placeholder="Enter your name" required>
           </div>
 
           <div class="form-group">
@@ -301,12 +268,8 @@
 
         </div>
 
-        <button type="submit" class="btn btn-primary submit-btn">
-          Confirm Booking
-        </button>
-
+        <button type="submit" class="btn btn-primary submit-btn">Confirm Booking</button>
         <p id="booking-message" class="booking-message" role="status"></p>
-
       </form>
     </div>
   </section>
@@ -382,26 +345,17 @@
 
           <div class="contact-item">
             <span>📧</span>
-            <div>
-              <h4>Email</h4>
-              <p>support@SK.com</p>
-            </div>
+            <div><h4>Email</h4><p>support@SK.com</p></div>
           </div>
 
           <div class="contact-item">
             <span>📞</span>
-            <div>
-              <h4>Phone</h4>
-              <p>+91 98765 43210</p>
-            </div>
+            <div><h4>Phone</h4><p>+91 98765 43210</p></div>
           </div>
 
           <div class="contact-item">
             <span>📍</span>
-            <div>
-              <h4>Location</h4>
-              <p>Salem, Tamil Nadu, India</p>
-            </div>
+            <div><h4>Location</h4><p>Salem, Tamil Nadu, India</p></div>
           </div>
         </div>
 
@@ -409,7 +363,6 @@
           <input type="text" id="contact-name" placeholder="Your Name" required>
           <input type="email" id="contact-email" placeholder="Your Email" required>
           <textarea id="contact-message" placeholder="Your Message" rows="5" required></textarea>
-
           <button type="submit" class="btn btn-primary">Send Message</button>
           <p id="contact-status" role="status"></p>
         </form>
@@ -427,13 +380,12 @@
     <div>
       <a href="#home" class="logo">
         <span class="logo-mark">
-          <svg viewBox="0 0 34 34" width="22" height="22" aria-hidden="true" focusable="false">
+          <svg viewBox="0 0 34 34" width="22" height="22" aria-hidden="true">
             <rect x="2" y="2" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/>
             <path d="M11.5 27V7.5h7.2a6.6 6.6 0 0 1 0 13.2h-7.2" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M22.5 27.5l3.2-7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/>
           </svg>
         </span>
-
         <span>Park<span class="alt">ing</span></span>
       </a>
 
@@ -454,8 +406,6 @@
     © <span id="year"></span> SK Parking. All Rights Reserved.
   </p>
 </footer>
-
-<script src="./script.js" defer></script>
 
 </body>
 </html>
