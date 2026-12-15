@@ -1,613 +1,479 @@
 
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SK -  Parking</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>ParkEase - Smart Parking</title>
+    <meta name="description" content="ParkEase - Book your parking space easily and securely.">
 
     <link rel="stylesheet" href="style.css">
 
     <script>
-        try {
-            const theme = localStorage.getItem("theme");
-            if (theme === "dark" || theme === "light") {
-                document.documentElement.dataset.theme = theme;
-            }
-        } catch (error) {}
-            
+        const savedTheme = localStorage.getItem("parkease-theme");
+        if (savedTheme) {
+            document.documentElement.setAttribute("data-theme", savedTheme);
+        }
     </script>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
-<header class="navbar">
-
-    <a href="#" class="logo">
-        <img src="img/Dark.png" class="light-logo" alt="ParkEasy">
-        <img src="img/Light.png" class="dark-logo" alt="ParkEasy">
-    </a>
-
-    <button class="menu-toggle" id="menu-toggle"
-        aria-label="Open navigation" aria-expanded="false">
-        ☰
-    </button>
-
-    <nav class="nav-links" id="nav-links">
-        <a href="#home">Home</a>
-        <a href="#features">Features</a>
-        <a href="#lots">Find Parking</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#history">My Bookings</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
-    <div class="nav-actions">
-        <button id="theme-toggle" class="theme-toggle"
-            type="button" aria-label="Switch theme">🌙</button>
-        <a href="#book" class="btn btn-primary btn-sm">Book Now</a>
-    </div>
-
-</header>
-
-
-<!-- HERO -->
-<section class="hero" id="home">
-
-    <div class="hero-content">
-
-        <span class="hero-tag">SMART PARKING </span>
-
-        <h1>
-            SK.<br>
-            <span class="gradient-text">Drive Easier.</span>
-        </h1>
-
-        <p class="hero-sub">
-            Find, reserve and pay for secure parking in seconds.
-            Discover convenient parking spaces across Coimbatore.
-        </p>
-
-        <div class="hero-actions">
-            <a href="#book" class="btn btn-primary">Book a Spot</a>
-            <a href="#lots" class="btn btn-ghost">Explore Locations</a>
-        </div>
-
-        <div class="hero-stats">
-            <div>
-                <h3>24/7</h3>
-                <p>Parking Access*</p>
-            </div>
-            <div>
-                <h3>Easy</h3>
-                <p>Booking Process</p>
-            </div>
-            <div>
-                <h3>Secure</h3>
-                <p>Parking Options</p>
-            </div>
-        </div>
-
-        <small class="muted">*Subject to individual parking location operating hours.</small>
-
-    </div>
-
-</section>
-
-
-<!-- SEARCH PARKING -->
-<section class="parking-search">
-
-    <div class="section-heading">
-        <span class="section-tag">FIND YOUR PARKING</span>
-        <h2>Find Parking Near You</h2>
-        <p>Search and compare parking locations in Coimbatore.</p>
-    </div>
-
-    <div class="search-box">
-
-        <div class="search-field">
-            <label for="parking-location">Location</label>
-            <input type="search" id="parking-location"
-                placeholder="Gandhipuram, MG Road...">
-        </div>
-
-        <div class="search-field">
-            <label for="vehicle-filter">Vehicle Type</label>
-            <select id="vehicle-filter">
-                <option value="all">All Vehicles</option>
-                <option value="car">Car</option>
-                <option value="bike">Bike</option>
-            </select>
-        </div>
-
-        <button type="button" id="search-parking"
-            class="btn btn-primary">
-            🔍 Find Parking
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- HOW IT WORKS -->
-<section class="steps section-padding">
-
-    <div class="section-heading">
-        <span class="section-tag">SIMPLE PROCESS</span>
-        <h2>Here's How It Works</h2>
-        <p>Four simple steps to park your vehicle.</p>
-    </div>
-
-    <div class="steps-container">
-
-        <div class="step-card">
-            <span>01</span>
-            <h3>Find</h3>
-            <p>Search for available parking locations.</p>
-        </div>
-
-        <div class="step-card">
-            <span>02</span>
-            <h3>Reserve</h3>
-            <p>Choose your preferred parking space.</p>
-        </div>
-
-        <div class="step-card">
-            <span>03</span>
-            <h3>Confirm</h3>
-            <p>Submit your vehicle and booking details.</p>
-        </div>
-
-        <div class="step-card">
-            <span>04</span>
-            <h3>Park</h3>
-            <p>Visit your selected parking location.</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- FEATURES -->
-<section id="features" class="features section-padding">
-
-    <div class="section-heading">
-        <span class="section-tag">OUR FEATURES</span>
-        <h2>Everything You Need to Park</h2>
-        <p>Smart features for a convenient parking experience.</p>
-    </div>
-
-    <div class="features-grid">
-
-        <article class="feature">
-            <span class="feature-icon">🅿️</span>
-            <h3>Live Availability</h3>
-            <p>View available parking spaces through the connected API.</p>
-        </article>
-
-        <article class="feature">
-            <span class="feature-icon">⚡</span>
-            <h3>Instant Booking</h3>
-            <p>Submit your parking reservation quickly and easily.</p>
-        </article>
-
-        <article class="feature">
-            <span class="feature-icon">📅</span>
-            <h3>Monthly Passes</h3>
-            <p>Explore longer-term parking options.</p>
-        </article>
-
-        <article class="feature">
-            <span class="feature-icon">🔋</span>
-            <h3>EV Charging</h3>
-            <p>Identify parking locations marked with EV facilities.</p>
-        </article>
-
-        <article class="feature">
-            <span class="feature-icon">🔒</span>
-            <h3>Secure Parking</h3>
-            <p>Choose locations advertising security facilities.</p>
-        </article>
-
-        <article class="feature">
-            <span class="feature-icon">🧾</span>
-            <h3>Digital Records</h3>
-            <p>Keep a local record of your parking bookings.</p>
-        </article>
-
-    </div>
-
-</section>
-
-
-<!-- PARKING LOCATIONS -->
-<section id="lots" class="lots section-padding">
-
-    <div class="section-heading">
-        <span class="section-tag">PARKING LOCATIONS</span>
-        <h2>Available Parking Locations</h2>
-        <p>Explore parking options in Coimbatore.</p>
-    </div>
-
-    <div class="lot-toolbar">
-
-        <select id="price-filter">
-            <option value="all">All Prices</option>
-            <option value="30">Under ₹30/hour</option>
-            <option value="40">Under ₹40/hour</option>
-        </select>
-
-        <select id="sort-parking">
-            <option value="default">Default Sorting</option>
-            <option value="price-low">Price: Low to High</option>
-            <option value="availability">Most Available</option>
-        </select>
-
-        <a href="https://www.google.com/maps/search/parking+in+Coimbatore/"
-            target="_blank" rel="noopener"
-            class="btn btn-ghost">
-            📍 Map View
-        </a>
-
-    </div>
-
-    <div class="lots-grid" id="lots-grid">
-
-        <!-- PARKING 1 -->
-        <article class="lot-card"
-            data-location="mg road underground coimbatore"
-            data-vehicle="car bike"
-            data-price="40"
-            data-available="34">
-
-            <div class="lot-image">
-                <img src="img/parking1.jpg" alt="Salem">
-                <span class="image-badge">EV Charging</span>
-            </div>
-
-            <div class="lot-content">
-
-                <div class="lot-top">
-                    <h3>salem</h3>
-                    <span class="status">Available</span>
-                </div>
-
-                <p class="muted">📍 Salem</p>
-
-                <div class="lot-meta">
-                    <span><strong class="free">34</strong> / 120 Free</span>
-                    <span class="price">₹40/hr</span>
-                </div>
-
-                <div class="lot-features">
-                    <span>🚗 Car</span>
-                    <span>🏍️ Bike</span>
-                    <span>🔒 CCTV</span>
-                    <span>⚡ EV</span>
-                </div>
-
-                <div class="lot-actions">
-
-                    <a href="https://www.google.com/maps/place/Salem,+Tamil+Nadu/@11.667316,78.1599264,10936m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3babf1ccf52cba0b:0xee9989007068ca47!8m2!3d11.6553949!4d78.1546642!16zL20vMDFqbmdz?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"
-                        target="_blank" rel="noopener"
-                        class="btn btn-ghost">
-                        Directions
-                    </a>
-
-                    <button class="btn btn-primary book-lot"
-                        data-lot="SAAlem">
-                        Book Now
-                    </button>
-
-                </div>
-
-            </div>
-        </article>
-
-
-        <!-- PARKING 2 -->
-        <article class="lot-card"
-            data-location="gandhipuram multi level coimbatore"
-            data-vehicle="car bike"
-            data-price="30"
-            data-available="112">
-
-            <div class="lot-image">
-                <img src="img/parking2.jpg" alt="Gandhipuram parking">
-                <span class="image-badge">Popular</span>
-            </div>
-
-            <div class="lot-content">
-
-                <div class="lot-top">
-                    <h3>Gandhipuram </h3>
-                    <span class="status">Available</span>
-                </div>
-
-                <p class="muted">📍 Gandhipuram, Coimbatore</p>
-
-                <div class="lot-meta">
-                    <span><strong class="free">112</strong> / 300 Free</span>
-                    <span class="price">₹30/hr</span>
-                </div>
-
-                <div class="lot-features">
-                    <span>🚗 Car</span>
-                    <span>🏍️ Bike</span>
-                    <span>🔒 CCTV</span>
-                    <span>🛡️ Security</span>
-                </div>
-
-                <div class="lot-actions">
-
-                    <a href="https://www.google.com/maps/search/?api=1&query=Gandhipuram+Coimbatore"
-                        target="_blank" rel="noopener"
-                        class="btn btn-ghost">
-                        Directions
-                    </a>
-
-                    <button class="btn btn-primary book-lot"
-                        data-lot="Gandhipuram Multi-Level">
-                        Book Now
-                    </button>
-
-                </div>
-
-            </div>
-        </article>
-
-    </div>
-
-    <p id="no-lots" class="empty-message" hidden>
-        No parking locations found. Try another search.
-    </p>
-
-</section>
-
-
-<!-- BOOKING -->
-<section id="book" class="booking section-padding">
-
-    <div class="booking-intro">
-        <span class="section-tag">RESERVE YOUR SPACE</span>
-        <h2>Book Your Parking Spot</h2>
-        <p>Enter your details and confirm your parking reservation.</p>
-    </div>
-
-    <div class="panel">
-
-        <form id="booking-form">
-
-            <label>
-                Parking Location
-
-                <select name="lot" id="booking-lot" required>
-                    <option value="MG Road Underground">Salem</option>
-                    <option value="Gandhipuram Multi-Level">Gandhipuram</option>
-                </select>
-            </label>
-
-            <label>
-                Vehicle Number
-                <input name="plate" required
-                    placeholder="TN 00 SK 0000"
-                    pattern="[A-Za-z]{2}\s?[0-9]{1,2}\s?[A-Za-z]{1,3}\s?[0-9]{1,4}">
-            </label>
-
-            <label>
-                Start Time
-                <input name="start" id="booking-start"
-                    type="datetime-local" required>
-            </label>
-
-            <label>
-                Duration (Hours)
-                <input name="hours" type="number"
-                    min="1" max="24" value="2" required>
-            </label>
-
-            <label>
-                Your Name
-                <input name="name" minlength="2"
-                    required placeholder="Full name">
-            </label>
-
-            <label>
-                Mobile Number
-                <input name="phone" type="tel"
-                    pattern="[6-9][0-9]{9}"
-                    maxlength="10"
-                    required placeholder="10-digit mobile">
-            </label>
-
-            <button type="submit" class="btn btn-primary btn-block">
-                Confirm Booking
+    <!-- NAVBAR -->
+    <header class="header">
+        <nav class="navbar container">
+
+            <a href="#home" class="logo">
+                <span class="logo-icon">P</span>
+                Park<span>Ease</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+                ☰
             </button>
 
-            <p id="msg" class="message" role="status"></p>
+            <div class="nav-links" id="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#contact">Contact</a>
+            </div>
 
-        </form>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Change theme">
+                    🌙
+                </button>
+                <a href="#booking" class="btn btn-primary nav-book">
+                    Book Now
+                </a>
+            </div>
 
-    </div>
-
-</section>
-
-
-<!-- PRICING -->
-<section id="pricing" class="pricing section-padding">
-
-    <div class="section-heading">
-        <span class="section-tag">SIMPLE PRICING</span>
-        <h2>Parking Plans</h2>
-        <p>Choose a parking option that suits your needs.</p>
-    </div>
-
-    <div class="pricing-grid">
-
-        <article class="pricing-card">
-            <h3>Hourly</h3>
-            <h2>₹30<span>/hour*</span></h2>
-            <p>For short visits and quick parking.</p>
-            <ul>
-                <li>✓ Hour-based booking</li>
-                <li>✓ Location selection</li>
-                <li>✓ Booking reference</li>
-            </ul>
-            <a href="#book" class="btn btn-ghost btn-block">Book Hourly</a>
-        </article>
-
-        <article class="pricing-card popular-plan">
-            <span class="plan-badge">Popular Option</span>
-            <h3>Daily</h3>
-            <h2>Custom<span>/day*</span></h2>
-            <p>For longer visits and daily parking.</p>
-            <ul>
-                <li>✓ Daily parking option</li>
-                <li>✓ Flexible duration</li>
-                <li>✓ Booking history</li>
-            </ul>
-            <a href="#book" class="btn btn-primary btn-block">Get Started</a>
-        </article>
-
-        <article class="pricing-card">
-            <h3>Monthly</h3>
-            <h2>Custom<span>/month*</span></h2>
-            <p>For regular parking requirements.</p>
-            <ul>
-                <li>✓ Monthly pass enquiry</li>
-                <li>✓ Long-term parking</li>
-                <li>✓ Convenient access</li>
-            </ul>
-            <a href="#contact" class="btn btn-ghost btn-block">Contact Us</a>
-        </article>
-
-    </div>
-
-    <p class="pricing-note">*Illustrative starting price only. Final rates depend on the parking location and actual plan availability. Daily and monthly plans require backend support.</p>
-
-</section>
+        </nav>
+    </header>
 
 
-<!-- BOOKING HISTORY -->
-<section id="history" class="history-section section-padding">
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
 
-    <div class="section-heading">
-        <span class="section-tag">YOUR ACTIVITY</span>
-        <h2>My Parking Bookings</h2>
-        <p>View bookings saved in this browser.</p>
-    </div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="hero-label">SMART PARKING SOLUTION</span>
 
-    <div id="booking-history" class="history-list">
-        No bookings yet.
-    </div>
+                <h1>
+                    Find Your Perfect
+                    <span>Parking Space</span>
+                    Anytime, Anywhere.
+                </h1>
 
-    <button id="clear-history" class="btn btn-ghost">
-        Clear History
-    </button>
+                <p>
+                    Make parking simple with ParkEase. Find available parking
+                    spaces, reserve your spot, and enjoy a stress-free journey.
+                </p>
 
-</section>
+                <div class="hero-buttons">
+                    <a href="#booking" class="btn btn-primary">Book Your Slot</a>
+                    <a href="#about" class="btn btn-outline">Learn More</a>
+                </div>
 
-
-<!-- FAQ -->
-<section class="faq-section section-padding">
-
-    <div class="section-heading">
-        <span class="section-tag">HELP CENTER</span>
-        <h2>Frequently Asked Questions</h2>
-    </div>
-
-    <details>
-        <summary>How can I book a parking spot?</summary>
-        <p>Select a parking location, enter your vehicle details,
-        choose a time and submit the booking form.</p>
-    </details>
-
-    <details>
-        <summary>Can I park both cars and bikes?</summary>
-        <p>Select your vehicle type to filter supported parking locations.</p>
-    </details>
-
-    <details>
-        <summary>Can I book parking in advance?</summary>
-        <p>You can select your preferred arrival date and time.
-        Advance availability must be confirmed by the parking backend.</p>
-    </details>
-
-    <details>
-        <summary>How can I view my bookings?</summary>
-        <p>Visit My Parking Bookings to view records saved in your browser.</p>
-    </details>
-
-    <details>
-        <summary>Does ParkEasy support EV charging?</summary>
-        <p>Selected demo locations are marked with EV charging facilities.
-        Actual availability must be confirmed with the parking operator.</p>
-    </details>
-
-</section>
+                <div class="hero-stats">
+                    <div>
+                        <h3>500+</h3>
+                        <p>Parking Spaces</p>
+                    </div>
+                    <div>
+                        <h3>10K+</h3>
+                        <p>Happy Users</p>
+                    </div>
+                    <div>
+                        <h3>24/7</h3>
+                        <p>Availability</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
 
-<!-- CTA -->
-<section class="cta">
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
+        <div class="container about-grid">
 
-    <span class="section-tag">START YOUR JOURNEY</span>
+            <div class="about-image">
+                <img
+                    src="https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=1000&q=85"
+                    alt="Modern parking area">
+                <div class="image-badge">
+                    <h3>Easy Parking</h3>
+                    <p>Smart and Secure</p>
+                </div>
+            </div>
 
-    <h2>Ready to Park Without the Hunt?</h2>
+            <div class="about-content">
+                <span class="section-label">ABOUT PARKEASE</span>
+                <h2>Parking Made Simple and Smart</h2>
 
-    <p>Stop searching for parking. Find a suitable location and reserve your spot.</p>
+                <p>
+                    ParkEase is a smart parking management platform designed
+                    to make parking easier and faster. Our goal is to help
+                    drivers find available parking spaces without wasting time.
+                </p>
 
-    <a href="#book" class="btn btn-primary">Start Booking</a>
+                <p>
+                    With a simple booking process and user-friendly interface,
+                    customers can reserve parking spaces and manage their
+                    bookings conveniently.
+                </p>
 
-</section>
+                <ul class="about-list">
+                    <li>✓ Easy online parking reservation</li>
+                    <li>✓ Real-time parking availability demo</li>
+                    <li>✓ Secure and convenient parking</li>
+                    <li>✓ Simple booking management</li>
+                </ul>
+
+                <a href="#features" class="btn btn-primary">Explore Features</a>
+            </div>
+
+        </div>
+    </section>
 
 
-<!-- FOOTER -->
-<footer id="contact" class="footer">
+    <!-- FEATURES SECTION -->
+    <section class="section features-section" id="features">
+        <div class="container">
 
-    <div class="footer-content">
+            <div class="section-heading">
+                <span class="section-label">OUR FEATURES</span>
+                <h2>Why Choose ParkEase?</h2>
+                <p>Everything you need for a better parking experience.</p>
+            </div>
 
-        <div>
-            <h2>ParkEasy</h2>
-            <p>Smart Parking. Easy Driving.</p>
-            <p>Making parking simpler and more convenient.</p>
+            <div class="features-grid">
+
+                <article class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>Find Parking</h3>
+                    <p>Find convenient parking spaces based on availability.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Easy Booking</h3>
+                    <p>Reserve your parking space with a simple booking process.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure Parking</h3>
+                    <p>Enjoy a convenient parking experience with security in mind.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Flexible Plans</h3>
+                    <p>Choose a parking plan that suits your requirements.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PARKING AVAILABILITY -->
+    <section class="section availability-section">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">LIVE PARKING DEMO</span>
+                <h2>Parking Availability</h2>
+                <p>Select an available parking slot.</p>
+            </div>
+
+            <div class="parking-summary">
+                <div class="summary-card">
+                    <span class="available-dot"></span>
+                    <div>
+                        <h3 id="available-count">8</h3>
+                        <p>Available</p>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <span class="occupied-dot"></span>
+                    <div>
+                        <h3 id="occupied-count">3</h3>
+                        <p>Occupied</p>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <span class="closed-dot"></span>
+                    <div>
+                        <h3>1</h3>
+                        <p>Closed</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="parking-lot" id="parking-lot">
+
+                <button class="parking-slot available" data-slot="A1">A1</button>
+                <button class="parking-slot occupied" disabled>A2</button>
+                <button class="parking-slot available" data-slot="A3">A3</button>
+                <button class="parking-slot available" data-slot="A4">A4</button>
+
+                <button class="parking-slot available" data-slot="B1">B1</button>
+                <button class="parking-slot available" data-slot="B2">B2</button>
+                <button class="parking-slot occupied" disabled>B3</button>
+                <button class="parking-slot available" data-slot="B4">B4</button>
+
+                <button class="parking-slot available" data-slot="C1">C1</button>
+                <button class="parking-slot occupied" disabled>C2</button>
+                <button class="parking-slot available" data-slot="C3">C3</button>
+                <button class="parking-slot closed" disabled>C4</button>
+
+            </div>
+
+            <div class="parking-legend">
+                <span><i class="available-dot"></i> Available</span>
+                <span><i class="occupied-dot"></i> Occupied</span>
+                <span><i class="closed-dot"></i> Closed</span>
+                <span><i class="selected-dot"></i> Selected</span>
+            </div>
+
+            <p class="selected-message" id="selected-message">
+                Select an available parking slot to continue.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- BOOKING SECTION -->
+    <section class="section booking-section" id="booking">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">RESERVE YOUR SPACE</span>
+                <h2>Book Your Parking Slot</h2>
+                <p>Enter your details and reserve your parking space.</p>
+            </div>
+
+            <form class="booking-form" id="booking-form">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="customer-name">Full Name</label>
+                        <input type="text" id="customer-name"
+                            placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customer-email">Email Address</label>
+                        <input type="email" id="customer-email"
+                            placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicle-number">Vehicle Number</label>
+                        <input type="text" id="vehicle-number"
+                            placeholder="TN 00 AB 0000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicle-type">Vehicle Type</label>
+                        <select id="vehicle-type" required>
+                            <option value="">Select vehicle</option>
+                            <option>Car</option>
+                            <option>Bike</option>
+                            <option>SUV</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="booking-date">Booking Date</label>
+                        <input type="date" id="booking-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="booking-hours">Duration</label>
+                        <select id="booking-hours" required>
+                            <option value="">Select duration</option>
+                            <option value="1">1 Hour</option>
+                            <option value="2">2 Hours</option>
+                            <option value="3">3 Hours</option>
+                            <option value="4">4 Hours</option>
+                            <option value="8">8 Hours</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="selected-slot">Selected Parking Slot</label>
+                        <input type="text" id="selected-slot"
+                            placeholder="Select a slot above" readonly required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary submit-btn">
+                    Confirm Booking
+                </button>
+
+                <p id="booking-message" class="booking-message" aria-live="polite"></p>
+
+            </form>
+        </div>
+    </section>
+
+
+    <!-- PRICING SECTION -->
+    <section class="section pricing-section" id="pricing">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">OUR PRICING</span>
+                <h2>Simple Parking Plans</h2>
+                <p>Choose the right plan for your parking needs.</p>
+            </div>
+
+            <div class="pricing-grid">
+
+                <article class="pricing-card">
+                    <h3>Starter</h3>
+                    <p>For occasional parking</p>
+                    <h2>₹30 <small>/ hour</small></h2>
+                    <ul>
+                        <li>✓ Basic parking access</li>
+                        <li>✓ Easy booking</li>
+                        <li>✓ Standard support</li>
+                    </ul>
+                    <a href="#booking" class="btn btn-outline">Choose Plan</a>
+                </article>
+
+                <article class="pricing-card popular">
+                    <span class="popular-label">POPULAR</span>
+                    <h3>Growth</h3>
+                    <p>For regular customers</p>
+                    <h2>₹999 <small>/ month</small></h2>
+                    <ul>
+                        <li>✓ Priority parking access</li>
+                        <li>✓ Flexible booking</li>
+                        <li>✓ Customer support</li>
+                    </ul>
+                    <a href="#booking" class="btn btn-primary">Choose Plan</a>
+                </article>
+
+                <article class="pricing-card">
+                    <h3>Premium</h3>
+                    <p>For frequent parking</p>
+                    <h2>₹9,999 <small>/ year</small></h2>
+                    <ul>
+                        <li>✓ Premium parking access</li>
+                        <li>✓ Flexible reservations</li>
+                        <li>✓ Priority support</li>
+                    </ul>
+                    <a href="#booking" class="btn btn-outline">Choose Plan</a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">GET IN TOUCH</span>
+                <h2>Contact Us</h2>
+                <p>Have questions? We are happy to help.</p>
+            </div>
+
+            <div class="contact-grid">
+
+                <div class="contact-info">
+                    <h3>Let's Talk About Parking</h3>
+                    <p>Contact our team for assistance and information.</p>
+
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <div>
+                            <h4>Email</h4>
+                            <p>support@parkease.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span>📞</span>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Salem, Tamil Nadu, India</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contact-form">
+                    <input type="text" id="contact-name"
+                        placeholder="Your Name" required>
+
+                    <input type="email" id="contact-email"
+                        placeholder="Your Email" required>
+
+                    <textarea id="contact-message"
+                        placeholder="Your Message" rows="5" required></textarea>
+
+                    <button type="submit" class="btn btn-primary">
+                        Send Message
+                    </button>
+
+                    <p id="contact-status" aria-live="polite"></p>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div>
+                <a href="#home" class="logo footer-logo">
+                    <span class="logo-icon">P</span>
+                    Park<span>Ease</span>
+                </a>
+                <p>Smart parking for a smarter journey.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#contact">Contact</a>
+            </div>
+
         </div>
 
-        <div>
-            <h3>Quick Links</h3>
-            <a href="#home">Home</a>
-            <a href="#features">Features</a>
-            <a href="#lots">Find Parking</a>
-            <a href="#history">My Bookings</a>
+        <div class="copyright">
+            <p>© <span id="year"></span> ParkEase. All Rights Reserved.</p>
         </div>
-
-        <div>
-            <h3>Contact</h3>
-            <a href="mailto:support@parkeasy.example">Email Support</a>
-            <a href="https://www.google.com/maps/search/parking+in+Coimbatore/"
-                target="_blank" rel="noopener">Coimbatore Locations</a>
-        </div>
-
-    </div>
-
-    <div class="footer-bottom">
-        <p>© 2026 ParkEasy. All rights reserved.</p>
-        <p>Designed for Smart Parking Solutions.</p>
-    </div>
-
-</footer>
+    </footer>
 
 
-<script src="script.js"></script>
-
+    <script src="script.js"></script>
 </body>
 </html>
