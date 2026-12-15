@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ParkEasy - Smart Parking</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Apply saved theme before first paint (no flash) -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t === "dark" || t === "light") {
+                    document.documentElement.setAttribute("data-theme", t);
+                }
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+      
+            <a href="#" class="logo">
+    <img src="img/Dark.png" class="light-logo" alt="ParkEase Logo">
+    <img src="img/Light.png" class="dark-logo" alt="ParkEase Logo">
+</a>
+     
+
+        <nav class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#lots">Lots</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme">🌙</button>
+            <a href="#book" class="btn btn-primary btn-sm">Book Now</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Sk Parking <span class="gradient-text">Drive Easier</span></h1>
+
+        <p class="hero-sub">
+            Find, reserve and pay for secure parking in seconds.
+            Live availability across every lot in your city.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#book" class="btn btn-primary">Book a Spot</a>
+            <a href="#lots" class="btn btn-ghost">View Lots</a>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="steps">
+        <h2 class="section-title">Here's how it works</h2>
+
+        <div class="steps-container">
+            <div class="step-pill">1. Choose Your Lot</div>
+            <div class="step-pill">2. Reserve &amp; Pay</div>
+            <div class="step-pill">3. Park &amp; Go</div>
+        </div>
+    </section>
+
+    <!-- STAGES -->
+    <section class="stages">
+        <div class="stage">
+            <span class="stage-num">01</span>
+            <h3 class="stage-title">FIND</h3>
+            <p>See which lots have free spots before you leave home.</p>
+        </div>
+
+        <div class="stage">
+            <span class="stage-num">02</span>
+            <h3 class="stage-title">RESERVE</h3>
+            <p>Lock in a spot for your exact arrival time.</p>
+        </div>
+
+        <div class="stage">
+            <span class="stage-num">03</span>
+            <h3 class="stage-title">PAY</h3>
+            <p>Pay easily using card or UPI.</p>
+        </div>
+
+        <div class="stage">
+            <span class="stage-num">04</span>
+            <h3 class="stage-title">PARK</h3>
+            <p>Drive in, park, and leave without waiting.</p>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="features">
+        <h2 class="section-title">Everything you need to park</h2>
+
+        <div class="features-grid">
+            <div class="feature">
+                <span class="icon">🅿️</span>
+                <h4>Live Availability</h4>
+                <p>See how many spots are free in real time.</p>
+            </div>
+
+            <div class="feature">
+                <span class="icon">⚡</span>
+                <h4>Instant Booking</h4>
+                <p>Reserve a spot in under a minute.</p>
+            </div>
+
+            <div class="feature">
+                <span class="icon">📅</span>
+                <h4>Monthly Passes</h4>
+                <p>Save more with monthly parking plans.</p>
+            </div>
+
+            <div class="feature">
+                <span class="icon">🔋</span>
+                <h4>EV Charging</h4>
+                <p>Find lots with electric vehicle charging.</p>
+            </div>
+
+            <div class="feature">
+                <span class="icon">🔒</span>
+                <h4>Secure Lots</h4>
+                <p>CCTV-monitored parking spaces.</p>
+            </div>
+
+            <div class="feature">
+                <span class="icon">🧾</span>
+                <h4>Digital Receipts</h4>
+                <p>Get a digital receipt for every booking.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOTS -->
+    <section id="lots" class="lots">
+        <h2 class="section-title">Parking lots near you</h2>
+
+        <div class="lots-grid">
+            <article class="lot-card">
+                <div class="lot-top">
+                    <h3>MG Road Underground</h3>
+                    <span class="badge">EV</span>
+                </div>
+                <p class="muted">MG Road, Coimbatore</p>
+                <div class="lot-meta">
+                    <span><strong class="free" data-lot="MG Road Underground">34</strong> / 120 free</span>
+                    <span class="price">₹40/hr</span>
+                </div>
+            </article>
+
+            <article class="lot-card">
+                <div class="lot-top">
+                    <h3>Gandhipuram Multi-Level</h3>
+                </div>
+                <p class="muted">Gandhipuram, Coimbatore</p>
+                <div class="lot-meta">
+                    <span><strong class="free" data-lot="Gandhipuram Multi-Level">112</strong> / 300 free</span>
+                    <span class="price">₹30/hr</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section id="book" class="booking">
+        <div class="panel">
+            <h2>Book a Spot</h2>
+
+            <form id="booking-form">
+                <label>
+                    Lot
+                    <select name="lot" required>
+                        <option value="MG Road Underground">MG Road Underground</option>
+                        <option value="Gandhipuram Multi-Level">Gandhipuram Multi-Level</option>
+                    </select>
+                </label>
+
+                <label>
+                    Vehicle Number
+                    <input name="plate" required placeholder="TN 38 AB 1234">
+                </label>
+
+                <label>
+                    Start Time
+                    <input name="start" type="datetime-local" required>
+                </label>
+
+                <label>
+                    Duration (Hours)
+                    <input name="hours" type="number" min="1" max="24" value="2" required>
+                </label>
+
+                <label>
+                    Your Name
+                    <input name="name" required placeholder="Full name">
+                </label>
+
+                <label>
+                    Mobile Number
+                    <input name="phone" type="tel" pattern="[6-9][0-9]{9}" required placeholder="10-digit mobile">
+                </label>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    Confirm Booking
+                </button>
+
+                <p id="msg" class="message" role="status"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>Ready to park without the hunt?</h2>
+        <p>Stop circling blocks. Book your spot and drive straight in.</p>
+        <a href="#book" class="btn btn-primary">Start Booking</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="footer">
+        <p>&copy; 2026 ParkEasy. All rights reserved.</p>
+        <p>support@parkeasy.example · +91 00000 00000</p>
+    </footer>
+
+    <!-- JAVASCRIPT (single script, no duplicate declarations) -->
+    <script>
+        // ---------- THEME ----------
+        (function () {
+            const root = document.documentElement;
+            const toggle = document.getElementById("theme-toggle");
+
+            function currentTheme() {
+                const attr = root.getAttribute("data-theme");
+                if (attr === "dark" || attr === "light") return attr;
+                return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+
+            function syncIcon() {
+                const isDark = currentTheme() === "dark";
+                toggle.textContent = isDark ? "☀️" : "🌙";
+                toggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+            }
+
+            toggle.addEventListener("click", function () {
+                const next = currentTheme() === "dark" ? "light" : "dark";
+                root.setAttribute("data-theme", next);
+                try { localStorage.setItem("theme", next); } catch (e) {}
+                syncIcon();
+            });
+
+            syncIcon();
+        })();
+
+        // ---------- LIVE AVAILABILITY ----------
+        fetch("/api/lots")
+            .then((r) => r.json())
+            .then((lots) => {
+                document.querySelectorAll("[data-lot]").forEach((el) => {
+                    const info = lots[el.dataset.lot];
+                    if (info) el.textContent = info.available;
+                });
+            })
+            .catch(() => {}); // keep the static numbers if the API is down
+
+        // ---------- BOOKING ----------
+        const form = document.getElementById("booking-form");
+        const msg = document.getElementById("msg");
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            msg.style.color = "";
+            msg.textContent = "";
+            submitBtn.disabled = true;
+
+            const data = Object.fromEntries(new FormData(form));
+
+            try {
+                const res = await fetch("/api/bookings", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data),
+                });
+                const body = await res.json();
+                if (!res.ok) throw new Error(body.error || "Booking failed");
+
+                const b = body.booking;
+                msg.textContent = `Booked ${b.lot} (Ref ${b.id}). We will contact ${b.phone}.`;
+                form.reset();
+            } catch (err) {
+                msg.style.color = "#dc2626";
+                msg.textContent = err.message;
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+</html>
