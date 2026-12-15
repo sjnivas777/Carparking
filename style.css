@@ -1,13 +1,10 @@
 
-/* =========================================
-   PARKEASE - SMART PARKING
-   FULL RESPONSIVE CSS
-   LIGHT THEME + DARK THEME
-========================================= */
+/* ==========================================
+   PARKEASE - COMPLETE RESPONSIVE CSS
+   PURPLE THEME | LIGHT MODE | DARK MODE
+========================================== */
 
-
-/* =============== LIGHT THEME =============== */
-
+/* LIGHT THEME */
 :root {
     color-scheme: light;
 
@@ -15,7 +12,6 @@
     --surface: #FFFFFF;
     --surface-soft: #F3E8FF;
 
-    --ink: #2E1065;
     --text: #2E1065;
     --muted: #75658C;
 
@@ -26,17 +22,12 @@
     --border: #E9D5FF;
     --shadow: 0 10px 30px rgba(46, 16, 101, 0.08);
 
-    --hero-overlay: rgba(20, 10, 40, 0.68);
-    --button-text: #FFFFFF;
-
     --available: #16A34A;
     --occupied: #DC2626;
     --closed: #64748B;
 }
 
-
-/* =============== DARK THEME =============== */
-
+/* DARK THEME */
 [data-theme="dark"] {
     color-scheme: dark;
 
@@ -44,7 +35,6 @@
     --surface: #1A1230;
     --surface-soft: #261A40;
 
-    --ink: #F5F3FF;
     --text: #F5F3FF;
     --muted: #B7A9D1;
 
@@ -55,17 +45,12 @@
     --border: #39285A;
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 
-    --hero-overlay: rgba(10, 5, 25, 0.76);
-    --button-text: #1A1230;
-
     --available: #4ADE80;
     --occupied: #F87171;
     --closed: #94A3B8;
 }
 
-
-/* =============== RESET =============== */
-
+/* RESET */
 * {
     margin: 0;
     padding: 0;
@@ -90,10 +75,7 @@ a {
     color: inherit;
 }
 
-button,
-input,
-select,
-textarea {
+button, input, select, textarea {
     font: inherit;
 }
 
@@ -115,16 +97,13 @@ img {
     padding: 90px 0;
 }
 
-
-/* =============== NAVBAR =============== */
-
+/* NAVBAR */
 .header {
     background: var(--surface);
     position: sticky;
     top: 0;
     z-index: 1000;
     box-shadow: var(--shadow);
-    transition: background 0.3s ease;
 }
 
 .navbar {
@@ -162,14 +141,14 @@ img {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 25px;
 }
 
 .nav-links a {
     color: var(--muted);
     font-size: 14px;
     font-weight: 600;
-    transition: color 0.3s ease;
+    transition: color 0.3s;
 }
 
 .nav-links a:hover {
@@ -179,7 +158,7 @@ img {
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
 }
 
 .theme-toggle {
@@ -189,7 +168,7 @@ img {
     border-radius: 50%;
     background: var(--surface-soft);
     color: var(--text);
-    font-size: 19px;
+    font-size: 20px;
     transition: 0.3s;
 }
 
@@ -206,24 +185,22 @@ img {
     font-size: 28px;
 }
 
-
-/* =============== BUTTONS =============== */
-
+/* BUTTONS */
 .btn {
     display: inline-flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     padding: 12px 25px;
     border-radius: 8px;
     font-size: 14px;
     font-weight: 700;
     border: 1px solid transparent;
-    transition: 0.3s ease;
+    transition: 0.3s;
 }
 
 .btn-primary {
     background: var(--primary);
-    color: var(--button-text);
+    color: white;
 }
 
 .btn-primary:hover {
@@ -240,12 +217,9 @@ img {
 .btn-outline:hover {
     background: var(--primary);
     color: white;
-    transform: translateY(-3px);
 }
 
-
-/* =============== HERO =============== */
-
+/* HERO */
 .hero {
     min-height: 650px;
     display: flex;
@@ -260,7 +234,7 @@ img {
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: var(--hero-overlay);
+    background: rgba(20, 10, 40, 0.72);
     z-index: -1;
 }
 
@@ -269,13 +243,11 @@ img {
     padding-bottom: 50px;
 }
 
-.hero-text {
+.hero-content > * {
     max-width: 680px;
-    color: white;
 }
 
-.hero-label,
-.section-label {
+.hero-label, .section-label {
     display: inline-block;
     color: var(--primary);
     font-size: 13px;
@@ -289,6 +261,7 @@ img {
 }
 
 .hero h1 {
+    color: white;
     font-size: clamp(38px, 6vw, 65px);
     line-height: 1.12;
     margin-bottom: 22px;
@@ -298,8 +271,7 @@ img {
     color: #C4B5FD;
 }
 
-.hero-text > p {
-    max-width: 570px;
+.hero-content > p {
     color: #E9D5FF;
     font-size: 16px;
     margin-bottom: 30px;
@@ -317,8 +289,8 @@ img {
 }
 
 .hero-buttons .btn-outline:hover {
-    background: white;
     color: #2E1065;
+    background: white;
 }
 
 .hero-stats {
@@ -338,9 +310,7 @@ img {
     font-size: 13px;
 }
 
-
-/* =============== SECTION HEADING =============== */
-
+/* SECTION HEADINGS */
 .section-heading {
     text-align: center;
     max-width: 650px;
@@ -355,22 +325,16 @@ img {
     margin-bottom: 14px;
 }
 
-.section-heading > p {
+.section-heading p {
     color: var(--muted);
 }
 
-
-/* =============== ABOUT =============== */
-
+/* ABOUT */
 .about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
     gap: 65px;
-}
-
-.about-image {
-    position: relative;
 }
 
 .about-image img {
@@ -381,26 +345,7 @@ img {
     box-shadow: var(--shadow);
 }
 
-.image-badge {
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    background: var(--surface);
-    padding: 17px 23px;
-    border-radius: 10px;
-    box-shadow: var(--shadow);
-}
-
-.image-badge h3 {
-    color: var(--primary);
-}
-
-.image-badge p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.about-content > p {
+.about-content p {
     color: var(--muted);
     margin: 15px 0;
 }
@@ -416,9 +361,7 @@ img {
     font-weight: 600;
 }
 
-
-/* =============== FEATURES =============== */
-
+/* FEATURES */
 .features-section {
     background: var(--surface-soft);
 }
@@ -435,7 +378,7 @@ img {
     border-radius: 14px;
     padding: 30px 22px;
     box-shadow: var(--shadow);
-    transition: transform 0.3s ease, background 0.3s ease;
+    transition: 0.3s;
 }
 
 .feature-card:hover {
@@ -463,13 +406,7 @@ img {
     font-size: 14px;
 }
 
-
-/* =============== PARKING AVAILABILITY =============== */
-
-.availability-section {
-    background: var(--bg);
-}
-
+/* PARKING */
 .parking-summary {
     display: flex;
     justify-content: center;
@@ -499,10 +436,7 @@ img {
     font-size: 13px;
 }
 
-.available-dot,
-.occupied-dot,
-.closed-dot,
-.selected-dot {
+.available-dot, .occupied-dot, .closed-dot, .selected-dot {
     display: inline-block;
     width: 13px;
     height: 13px;
@@ -510,21 +444,10 @@ img {
     flex-shrink: 0;
 }
 
-.available-dot {
-    background: var(--available);
-}
-
-.occupied-dot {
-    background: var(--occupied);
-}
-
-.closed-dot {
-    background: var(--closed);
-}
-
-.selected-dot {
-    background: var(--primary);
-}
+.available-dot { background: var(--available); }
+.occupied-dot { background: var(--occupied); }
+.closed-dot { background: var(--closed); }
+.selected-dot { background: var(--primary); }
 
 .parking-lot {
     display: grid;
@@ -545,7 +468,7 @@ img {
     border-radius: 10px;
     font-weight: 800;
     font-size: 17px;
-    transition: 0.2s ease;
+    transition: 0.2s;
 }
 
 .parking-slot.available {
@@ -603,9 +526,7 @@ img {
     font-weight: 600;
 }
 
-
-/* =============== BOOKING =============== */
-
+/* BOOKING */
 .booking-section {
     background: var(--surface-soft);
 }
@@ -649,7 +570,6 @@ img {
     outline: none;
     background: var(--bg);
     color: var(--text);
-    transition: border 0.3s ease;
 }
 
 .form-group input:focus,
@@ -681,9 +601,7 @@ img {
     color: var(--available);
 }
 
-
-/* =============== PRICING =============== */
-
+/* PRICING */
 .pricing-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -753,9 +671,7 @@ img {
     font-weight: 800;
 }
 
-
-/* =============== CONTACT =============== */
-
+/* CONTACT */
 .contact-section {
     background: var(--surface-soft);
 }
@@ -830,12 +746,10 @@ img {
     font-weight: 600;
 }
 
-
-/* =============== FOOTER =============== */
-
+/* FOOTER */
 .footer {
     background: #1E1236;
-    color: #FFFFFF;
+    color: white;
     padding-top: 50px;
 }
 
@@ -880,9 +794,8 @@ img {
     font-size: 13px;
 }
 
-
-/* =============== THEME TRANSITIONS =============== */
-
+/* SMOOTH THEME TRANSITION */
+body,
 .header,
 .feature-card,
 .pricing-card,
@@ -890,56 +803,27 @@ img {
 .contact-form,
 .summary-card,
 .parking-lot,
-.image-badge,
 .form-group input,
 .form-group select,
 .contact-form input,
 .contact-form textarea {
-    transition:
-        background 0.3s ease,
-        color 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
+    transition: background 0.3s ease, color 0.3s ease,
+                border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-
-/* =============== RESPONSIVE TABLET =============== */
-
+/* TABLET */
 @media (max-width: 950px) {
-
-    .nav-links {
-        gap: 15px;
-    }
-
-    .nav-links a {
-        font-size: 13px;
-    }
-
-    .features-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .about-grid {
-        gap: 35px;
-    }
-
-    .pricing-grid {
-        gap: 15px;
-    }
-
-    .pricing-card {
-        padding: 28px 20px;
-    }
+    .nav-links { gap: 15px; }
+    .nav-links a { font-size: 13px; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-grid { gap: 35px; }
+    .pricing-grid { gap: 15px; }
+    .pricing-card { padding: 28px 20px; }
 }
 
-
-/* =============== RESPONSIVE MOBILE =============== */
-
+/* MOBILE */
 @media (max-width: 700px) {
-
-    .section {
-        padding: 65px 0;
-    }
+    .section { padding: 65px 0; }
 
     .navbar {
         min-height: 68px;
@@ -966,9 +850,7 @@ img {
         border-top: 1px solid var(--border);
     }
 
-    .nav-links.active {
-        display: flex;
-    }
+    .nav-links.active { display: flex; }
 
     .nav-links a {
         padding: 13px 5px;
@@ -976,57 +858,33 @@ img {
         font-size: 15px;
     }
 
-    .nav-actions {
-        gap: 8px;
-    }
-
-    .nav-book {
-        display: none;
-    }
+    .nav-book { display: none; }
 
     .theme-toggle {
         width: 38px;
         height: 38px;
     }
 
-    .hero {
-        min-height: 600px;
-        background-position: center;
-    }
+    .hero { min-height: 600px; }
 
-    .hero h1 {
-        font-size: 42px;
-    }
+    .hero h1 { font-size: 42px; }
 
-    .hero-stats {
-        gap: 25px;
-    }
+    .hero-stats { gap: 25px; }
 
     .about-grid,
     .contact-grid {
         grid-template-columns: 1fr;
     }
 
-    .about-image img {
-        height: 320px;
-    }
+    .about-image img { height: 320px; }
 
-    .features-grid {
-        grid-template-columns: 1fr 1fr;
-    }
+    .features-grid { grid-template-columns: 1fr 1fr; }
 
-    .pricing-grid {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
+    .pricing-grid { grid-template-columns: 1fr; gap: 25px; }
 
-    .pricing-card.popular {
-        transform: none;
-    }
+    .pricing-card.popular { transform: none; }
 
-    .booking-form {
-        padding: 22px;
-    }
+    .booking-form { padding: 22px; }
 
     .footer-content {
         flex-direction: column;
@@ -1034,50 +892,27 @@ img {
     }
 }
 
-
-/* =============== SMALL MOBILE =============== */
-
+/* SMALL MOBILE */
 @media (max-width: 450px) {
+    .container { width: 92%; }
 
-    .container {
-        width: 92%;
-    }
+    .logo { font-size: 21px; }
 
-    .logo {
-        font-size: 21px;
-    }
+    .hero h1 { font-size: 35px; }
 
-    .hero h1 {
-        font-size: 35px;
-    }
+    .hero-content > p { font-size: 14px; }
 
-    .hero-text > p {
-        font-size: 14px;
-    }
+    .hero-stats { gap: 20px; }
 
-    .hero-stats {
-        gap: 20px;
-    }
+    .hero-stats h3 { font-size: 23px; }
 
-    .hero-stats h3 {
-        font-size: 23px;
-    }
+    .hero-stats p { font-size: 11px; }
 
-    .hero-stats p {
-        font-size: 11px;
-    }
+    .features-grid { grid-template-columns: 1fr; }
 
-    .features-grid {
-        grid-template-columns: 1fr;
-    }
+    .form-grid { grid-template-columns: 1fr; }
 
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .full-width {
-        grid-column: auto;
-    }
+    .full-width { grid-column: auto; }
 
     .parking-lot {
         grid-template-columns: repeat(3, minmax(60px, 85px));
@@ -1085,13 +920,9 @@ img {
         padding: 20px 10px;
     }
 
-    .parking-slot {
-        height: 65px;
-    }
+    .parking-slot { height: 65px; }
 
-    .parking-summary {
-        gap: 10px;
-    }
+    .parking-summary { gap: 10px; }
 
     .summary-card {
         min-width: 105px;
@@ -1103,11 +934,7 @@ img {
         font-size: 12px;
     }
 
-    .hero-buttons .btn {
-        width: 100%;
-    }
+    .hero-buttons .btn { width: 100%; }
 
-    .footer-links {
-        gap: 15px;
-    }
+    .footer-links { gap: 15px; }
 }
