@@ -1,63 +1,53 @@
 
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#F5F8EF">
-<title>SK Parking - Smart Parking</title>
+/* =====================================================
+   PARKEASY - SMART PARKING
+   Complete Responsive Stylesheet
+   Purple Theme | Dark Mode | Light Mode
+===================================================== */
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<script>
-try {
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "dark" || savedTheme === "light") {
-        document.documentElement.dataset.theme = savedTheme;
-    }
-} catch (error) {}
-</script>
-
-<style>
-/* =====================================
-   PISTACHIO LIGHT THEME
-===================================== */
+/* ================= THEME VARIABLES ================= */
 
 :root {
-    --bg: #F5F8EF;
+    --bg: #FAF5FF;
     --surface: #FFFFFF;
-    --soft: #E8F0DC;
-    --text: #263B25;
-    --muted: #71816A;
-    --accent: #8BAE66;
-    --accent-hover: #72964F;
-    --border: #DCE7CE;
-    --success: #39834A;
-    --danger: #D9534F;
-    --shadow: 0 8px 25px rgba(55,85,40,.08);
-}
+    --surface-soft: #F3E8FF;
 
-/* =====================================
-   PISTACHIO DARK THEME
-===================================== */
+    --ink: #2E1065;
+    --text: #2E1065;
+    --muted: #75658C;
+
+    --accent: #7C3AED;
+    --accent-hover: #6D28D9;
+
+    --border: rgba(46, 16, 101, 0.12);
+    --shadow: 0 10px 35px rgba(46, 16, 101, 0.08);
+
+    --success: #16A34A;
+    --danger: #DC2626;
+}
 
 [data-theme="dark"] {
-    --bg: #151E16;
-    --surface: #202C20;
-    --soft: #2B3A29;
-    --text: #EDF5E8;
-    --muted: #B4C2A9;
-    --accent: #A8C686;
-    --accent-hover: #C0D99F;
-    --border: #3C5038;
-    --success: #86D49A;
-    --danger: #F08080;
-    --shadow: 0 8px 25px rgba(0,0,0,.25);
+    --bg: #0F0A1F;
+    --surface: #1A1230;
+    --surface-soft: #291B43;
+
+    --ink: #F5EFFF;
+    --text: #F5EFFF;
+    --muted: #B7A9CE;
+
+    --accent: #A78BFA;
+    --accent-hover: #8B5CF6;
+
+    --border: rgba(255, 255, 255, 0.12);
+    --shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+
+    --success: #4ADE80;
+    --danger: #F87171;
 }
 
-/* =====================================
-   GLOBAL
-===================================== */
+
+/* ================= RESET ================= */
 
 * {
     margin: 0;
@@ -67,7 +57,7 @@ try {
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 85px;
+    scroll-padding-top: 95px;
 }
 
 body {
@@ -75,7 +65,7 @@ body {
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
-    transition: background .25s, color .25s;
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
 a {
@@ -83,7 +73,9 @@ a {
     color: inherit;
 }
 
-button, input, select, textarea {
+button,
+input,
+select {
     font: inherit;
 }
 
@@ -91,105 +83,83 @@ button {
     cursor: pointer;
 }
 
-.container {
-    width: 90%;
-    max-width: 1150px;
-    margin: auto;
+img {
+    display: block;
+    max-width: 100%;
 }
 
-section {
-    padding: 75px 0;
+[hidden] {
+    display: none !important;
 }
 
-.section-title {
-    font-size: 32px;
-    text-align: center;
-    margin-bottom: 12px;
-}
 
-.section-desc {
-    color: var(--muted);
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.btn {
-    border: none;
-    background: var(--accent);
-    color: #FFFFFF;
-    padding: 12px 22px;
-    border-radius: 9px;
-    font-weight: 700;
-    display: inline-block;
-    transition: .25s;
-}
-
-.btn:hover {
-    background: var(--accent-hover);
-    transform: translateY(-2px);
-}
-
-input, select, textarea {
-    width: 100%;
-    padding: 13px;
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    outline: none;
-}
-
-input:focus, select:focus, textarea:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(139,174,102,.15);
-}
-
-::placeholder {
-    color: var(--muted);
-    opacity: .8;
-}
-
-/* =====================================
-   NAVBAR
-===================================== */
+/* ================= NAVBAR ================= */
 
 .navbar {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
+    width: 100%;
+    min-height: 78px;
+    padding: 12px 6%;
 
-.nav-content {
-    min-height: 75px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
+
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    transition: background 0.3s;
 }
 
 .logo {
-    font-size: 24px;
-    font-weight: 800;
-    color: var(--accent);
+    display: flex;
+    align-items: center;
 }
+
+.logo img {
+    width: 145px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.dark-logo {
+    display: none;
+}
+
+[data-theme="dark"] .light-logo {
+    display: none;
+}
+
+[data-theme="dark"] .dark-logo {
+    display: block;
+}
+
+
+/* NAV LINKS */
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 24px;
 }
 
 .nav-links a {
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 600;
-    transition: color .2s;
+    color: var(--muted);
+    transition: 0.3s;
 }
 
 .nav-links a:hover {
     color: var(--accent);
 }
+
+
+/* NAV ACTIONS */
 
 .nav-actions {
     display: flex;
@@ -201,11 +171,16 @@ input:focus, select:focus, textarea:focus {
 .menu-toggle {
     width: 42px;
     height: 42px;
+
     border: 1px solid var(--border);
     border-radius: 10px;
-    background: var(--soft);
+
+    background: var(--surface-soft);
     color: var(--text);
+
     font-size: 19px;
+
+    transition: 0.3s;
 }
 
 .theme-toggle:hover,
@@ -218,192 +193,293 @@ input:focus, select:focus, textarea:focus {
     display: none;
 }
 
-/* =====================================
-   HERO
-===================================== */
+
+/* ================= BUTTONS ================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 21px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.22);
+}
+
+.btn-ghost {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.btn-sm {
+    padding: 10px 17px;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ================= HERO SECTION ================= */
 
 .hero {
-    padding: 90px 0;
-    background: linear-gradient(135deg, var(--soft), var(--bg));
+    min-height: 590px;
+
+    padding: 90px 8%;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(15, 10, 31, 0.92),
+            rgba(46, 16, 101, 0.70)
+        ),
+        url("img/parking1.jpg") center/cover no-repeat;
+
+    color: #FFFFFF;
 }
 
 .hero-content {
-    text-align: center;
-    max-width: 800px;
-    margin: auto;
+    max-width: 720px;
+}
+
+.hero-tag,
+.section-tag {
+    display: inline-block;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    color: var(--accent);
 }
 
 .hero-tag {
-    display: inline-block;
-    background: var(--surface);
-    color: var(--accent-hover);
-    padding: 8px 15px;
-    border-radius: 30px;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 20px;
-    border: 1px solid var(--border);
+    color: #C4B5FD;
 }
 
 .hero h1 {
-    font-size: clamp(35px, 6vw, 60px);
-    line-height: 1.15;
-    margin-bottom: 20px;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.12;
+
+    margin: 20px 0;
+
+    font-weight: 800;
 }
 
 .gradient-text {
-    color: var(--accent-hover);
+    background: linear-gradient(
+        90deg,
+        #C4B5FD,
+        #A78BFA,
+        #E9D5FF
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
 }
 
-.hero p {
+.hero-sub {
+    max-width: 570px;
+
+    color: #E9D5FF;
+    font-size: 15px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    margin: 30px 0;
+}
+
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 45px;
+
+    margin-top: 40px;
+}
+
+.hero-stats h3 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.hero-stats p {
+    font-size: 12px;
+    color: #D8CCEB;
+}
+
+.hero .muted {
+    display: block;
+    margin-top: 15px;
+
+    font-size: 10px;
+    color: #D8CCEB;
+}
+
+
+/* ================= SECTION COMMON ================= */
+
+.section-padding {
+    padding: 75px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-heading h2 {
+    font-size: clamp(27px, 4vw, 39px);
+    margin: 12px 0;
+    font-weight: 800;
+}
+
+.section-heading p {
+    font-size: 14px;
     color: var(--muted);
-    max-width: 600px;
-    margin: 0 auto 30px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+
+/* ================= SEARCH PARKING ================= */
+
+.parking-search {
+    max-width: 1100px;
+    margin: auto;
+    padding: 70px 25px 45px;
 }
 
 .search-box {
-    margin: 35px auto 0;
-    max-width: 850px;
-    padding: 18px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 15px;
     display: grid;
     grid-template-columns: 2fr 1fr auto;
-    gap: 12px;
+    align-items: end;
+    gap: 16px;
+
+    padding: 25px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
     box-shadow: var(--shadow);
 }
 
-/* =====================================
-   HOW IT WORKS
-===================================== */
+.search-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
 
-.steps-grid {
+.search-field label {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.search-field input,
+.search-field select {
+    width: 100%;
+    padding: 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    outline: none;
+
+    background: var(--bg);
+    color: var(--text);
+}
+
+.search-field input:focus,
+.search-field select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+
+/* ================= HOW IT WORKS ================= */
+
+.steps-container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
 }
 
 .step-card {
+    padding: 28px;
+
     background: var(--surface);
     border: 1px solid var(--border);
-    padding: 28px;
     border-radius: 14px;
-    text-align: center;
+
+    transition: 0.3s;
+}
+
+.step-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
     box-shadow: var(--shadow);
 }
 
-.step-icon {
-    font-size: 35px;
-    margin-bottom: 12px;
+.step-card span {
+    color: var(--accent);
+    font-size: 31px;
+    font-weight: 800;
+}
+
+.step-card h3 {
+    margin: 12px 0 7px;
+    font-size: 17px;
 }
 
 .step-card p {
     color: var(--muted);
-    margin-top: 8px;
+    font-size: 13px;
 }
 
-/* =====================================
-   PARKING LOTS
-===================================== */
 
-.lots {
-    background: var(--soft);
-}
-
-.filter-bar {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.filter-bar select {
-    max-width: 220px;
-}
-
-.lots-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-}
-
-.lot-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    transition: transform .25s;
-}
-
-.lot-card:hover {
-    transform: translateY(-5px);
-}
-
-.lot-image {
-    height: 210px;
-    background: linear-gradient(135deg, #A8C686, #536F43);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 65px;
-}
-
-[data-theme="dark"] .lot-image {
-    background: linear-gradient(135deg, #435B3D, #243524);
-}
-
-.lot-content {
-    padding: 22px;
-}
-
-.lot-content h3 {
-    font-size: 21px;
-    margin-bottom: 8px;
-}
-
-.lot-location {
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 12px;
-}
-
-.lot-info {
-    display: flex;
-    justify-content: space-between;
-    margin: 15px 0;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.available {
-    color: var(--success);
-    font-weight: 700;
-}
-
-.lot-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
-
-.price {
-    font-size: 20px;
-    font-weight: 800;
-}
-
-.no-lots {
-    display: none;
-    text-align: center;
-    padding: 25px;
-    color: var(--muted);
-}
-
-/* =====================================
-   FEATURES
-===================================== */
+/* ================= FEATURES ================= */
 
 .features-grid {
     display: grid;
@@ -411,1079 +487,953 @@ input:focus, select:focus, textarea:focus {
     gap: 22px;
 }
 
-.feature-card {
-    padding: 25px;
-    border: 1px solid var(--border);
+.feature {
+    padding: 30px;
+
     background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 14px;
+
+    transition: 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-6px);
     box-shadow: var(--shadow);
-    transition: transform .25s;
+    border-color: var(--accent);
 }
 
-.feature-card:hover {
-    transform: translateY(-5px);
+.feature-icon {
+    width: 55px;
+    height: 55px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 26px;
+
+    background: var(--surface-soft);
+    border-radius: 12px;
 }
 
-.feature-card span {
-    font-size: 30px;
+.feature h3 {
+    margin: 18px 0 8px;
+    font-size: 17px;
 }
 
-.feature-card h3 {
-    margin: 12px 0 8px;
-}
-
-.feature-card p {
+.feature p {
+    font-size: 13px;
     color: var(--muted);
 }
 
-/* =====================================
-   BOOKING
-===================================== */
 
-.booking-section {
-    background: var(--soft);
+/* ================= PARKING LOCATIONS ================= */
+
+.lots {
+    background: var(--surface-soft);
 }
 
-.booking-form {
-    max-width: 750px;
-    margin: auto;
+.lot-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 25px;
+}
+
+.lot-toolbar select {
+    min-width: 150px;
+    padding: 11px;
+
     background: var(--surface);
-    padding: 30px;
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    outline: none;
+}
+
+.lots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.lot-card {
+    overflow: hidden;
+
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 15px;
+
+    transition: 0.3s;
+}
+
+.lot-card:hover {
+    transform: translateY(-5px);
     box-shadow: var(--shadow);
 }
 
-.form-grid {
+.lot-image {
+    height: 230px;
+    overflow: hidden;
+    position: relative;
+}
+
+.lot-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition: transform 0.5s;
+}
+
+.lot-card:hover .lot-image img {
+    transform: scale(1.05);
+}
+
+.image-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+
+    padding: 7px 12px;
+
+    background: var(--accent);
+    color: #FFFFFF;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    border-radius: 7px;
+}
+
+.lot-content {
+    padding: 23px;
+}
+
+.lot-top,
+.lot-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.lot-top h3 {
+    font-size: 17px;
+}
+
+.status {
+    color: var(--success);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.lot-content > p {
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.lot-meta {
+    padding: 16px 0;
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    font-size: 13px;
+}
+
+.free {
+    color: var(--success);
+    font-size: 21px;
+}
+
+.price {
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.lot-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 17px 0;
+}
+
+.lot-features span {
+    padding: 6px 10px;
+
+    background: var(--surface-soft);
+    border-radius: 6px;
+
+    font-size: 11px;
+}
+
+.lot-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.lot-actions > * {
+    flex: 1;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 30px;
+
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* ================= BOOKING ================= */
+
+.booking {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    align-items: start;
+    gap: 50px;
+}
+
+.booking-intro {
+    padding-top: 35px;
+}
+
+.booking-intro h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 14px 0;
+    font-weight: 800;
+}
+
+.booking-intro p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.panel {
+    padding: 32px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    box-shadow: var(--shadow);
+}
+
+.panel form {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 18px;
+    gap: 20px;
 }
 
-.form-group label {
-    display: block;
-    font-size: 14px;
+.panel label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    font-size: 13px;
     font-weight: 700;
-    margin-bottom: 7px;
+    color: var(--text);
 }
 
-.form-full {
+.panel input,
+.panel select {
+    width: 100%;
+    padding: 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    outline: none;
+
+    background: var(--bg);
+    color: var(--text);
+
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.panel input:focus,
+.panel select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.panel button,
+.panel .message {
     grid-column: 1 / -1;
 }
 
-.booking-form button {
-    width: 100%;
-    margin-top: 20px;
-}
-
 .message {
-    margin-top: 15px;
-    text-align: center;
-    font-weight: 600;
+    min-height: 20px;
+    font-size: 13px;
+    color: var(--success);
 }
 
-/* =====================================
-   PRICING
-===================================== */
+
+/* ================= PRICING ================= */
 
 .pricing-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    gap: 23px;
 }
 
-.price-card {
+.pricing-card {
+    padding: 30px;
+
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 15px;
-    padding: 28px;
-    box-shadow: var(--shadow);
-    transition: transform .25s;
+
+    transition: 0.3s;
 }
 
-.price-card:hover {
+.pricing-card:hover {
     transform: translateY(-5px);
+    box-shadow: var(--shadow);
 }
 
-.price-card h3 {
-    font-size: 22px;
+.pricing-card h3 {
+    font-size: 18px;
 }
 
-.price-card h2 {
-    font-size: 32px;
+.pricing-card h2 {
+    font-size: 33px;
     margin: 15px 0;
-    color: var(--accent-hover);
+    color: var(--accent);
 }
 
-.price-card p {
+.pricing-card h2 span {
+    font-size: 12px;
     color: var(--muted);
-    margin-bottom: 10px;
 }
 
-/* =====================================
-   BOOKING HISTORY
-===================================== */
+.pricing-card > p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.pricing-card ul {
+    list-style: none;
+    margin: 23px 0;
+}
+
+.pricing-card li {
+    margin: 13px 0;
+    font-size: 13px;
+}
+
+.popular-plan {
+    border: 2px solid var(--accent);
+    box-shadow: var(--shadow);
+}
+
+.plan-badge {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    background: var(--accent);
+    color: #FFFFFF;
+
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    margin-bottom: 15px;
+}
+
+.pricing-note {
+    text-align: center;
+    margin-top: 22px;
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* ================= BOOKING HISTORY ================= */
 
 .history-section {
-    background: var(--soft);
+    background: var(--surface-soft);
 }
 
 .history-list {
-    max-width: 800px;
-    margin: auto;
-}
-
-.history-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 18px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    display: flex;
-    justify-content: space-between;
+    display: grid;
     gap: 15px;
-    flex-wrap: wrap;
-}
 
-.history-empty {
-    text-align: center;
-    color: var(--muted);
-}
-
-.clear-btn {
-    display: block;
-    margin: 20px auto 0;
-    border: 1px solid var(--danger);
-    color: var(--danger);
-    background: transparent;
-    padding: 10px 18px;
-    border-radius: 8px;
-}
-
-.clear-btn:hover {
-    background: var(--danger);
-    color: white;
-}
-
-/* =====================================
-   FAQ
-===================================== */
-
-.faq-list {
-    max-width: 800px;
-    margin: auto;
-}
-
-details {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px;
-    margin-bottom: 12px;
-}
-
-summary {
-    cursor: pointer;
-    font-weight: 700;
-}
-
-details p {
-    color: var(--muted);
-    margin-top: 12px;
-}
-
-/* =====================================
-   CTA
-===================================== */
-
-.cta {
-    text-align: center;
-    background: var(--accent);
-    color: #FFFFFF;
-    padding: 55px 20px;
-}
-
-[data-theme="dark"] .cta {
-    background: #526B43;
-}
-
-.cta h2 {
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-.cta p {
     margin-bottom: 22px;
 }
 
-.cta .btn {
-    background: white;
-    color: #49633B;
+.history-card {
+    padding: 22px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
 }
 
-.cta .btn:hover {
-    background: #F0F5E9;
+.history-card h3 {
+    margin-bottom: 10px;
+    font-size: 17px;
 }
 
-/* =====================================
-   FOOTER
-===================================== */
+.history-card p {
+    margin: 5px 0;
 
-footer {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ================= FAQ ================= */
+
+.faq-section {
+    max-width: 1050px;
+    margin: auto;
+}
+
+.faq-section details {
+    padding: 20px;
+    margin: 13px 0;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    transition: 0.3s;
+}
+
+.faq-section details[open] {
+    border-color: var(--accent);
+}
+
+.faq-section summary {
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.faq-section details p {
+    margin-top: 13px;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ================= CTA ================= */
+
+.cta {
+    padding: 80px 20px;
+    text-align: center;
+
+    background: linear-gradient(
+        120deg,
+        #2E1065,
+        #7C3AED
+    );
+
+    color: #FFFFFF;
+}
+
+.cta .section-tag {
+    color: #DDD6FE;
+}
+
+.cta h2 {
+    margin: 15px 0;
+    font-size: clamp(27px, 4vw, 41px);
+}
+
+.cta p {
+    margin-bottom: 25px;
+    color: #E9D5FF;
+}
+
+.cta .btn-primary {
+    background: #FFFFFF;
+    color: #5B21B6;
+}
+
+.cta .btn-primary:hover {
+    background: #F3E8FF;
+}
+
+
+/* ================= FOOTER ================= */
+
+.footer {
+    padding: 55px 7% 20px;
+
     background: var(--surface);
     border-top: 1px solid var(--border);
-    padding: 30px 0;
-    text-align: center;
-    color: var(--muted);
 }
 
-/* =====================================
-   RESPONSIVE
-===================================== */
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+}
 
-@media(max-width: 850px) {
+.footer h2,
+.footer h3 {
+    margin-bottom: 15px;
+}
+
+.footer h2 {
+    color: var(--accent);
+    font-size: 25px;
+}
+
+.footer h3 {
+    font-size: 15px;
+}
+
+.footer p,
+.footer a {
+    display: block;
+
+    margin: 8px 0;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer a:hover {
+    color: var(--accent);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 35px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content {
+    animation: fadeUp 0.8s ease both;
+}
+
+.feature,
+.step-card,
+.lot-card,
+.pricing-card {
+    animation: fadeUp 0.6s ease both;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .steps-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .booking {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 12px 5%;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .logo img {
+        width: 120px;
+        height: 42px;
+    }
 
     .menu-toggle {
         display: block;
+        margin-left: auto;
     }
 
     .nav-links {
         display: none;
-        position: absolute;
-        top: 75px;
-        left: 0;
+
+        order: 4;
         width: 100%;
-        background: var(--surface);
-        padding: 20px;
-        border-bottom: 1px solid var(--border);
+
         flex-direction: column;
-        align-items: flex-start;
-        box-shadow: var(--shadow);
+        align-items: stretch;
+
+        gap: 0;
     }
 
     .nav-links.active {
         display: flex;
     }
 
-    .lots-grid {
-        grid-template-columns: 1fr;
+    .nav-links a {
+        padding: 13px 5px;
+
+        border-top: 1px solid var(--border);
+
+        font-size: 13px;
     }
 
-    .features-grid,
-    .pricing-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media(max-width: 600px) {
-
-    section {
-        padding: 55px 0;
+    .nav-actions {
+        gap: 7px;
     }
 
-    .section-title {
-        font-size: 26px;
+    .theme-toggle {
+        width: 37px;
+        height: 37px;
+    }
+
+    .nav-actions .btn {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 550px;
+        padding: 65px 7%;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px, 10vw, 55px);
+    }
+
+    .hero-stats {
+        gap: 22px;
+    }
+
+    .hero-stats h3 {
+        font-size: 20px;
+    }
+
+    .section-padding {
+        padding: 55px 6%;
+    }
+
+    .parking-search {
+        padding: 50px 6%;
     }
 
     .search-box {
         grid-template-columns: 1fr;
+        padding: 19px;
     }
 
-    .steps-grid,
+    .steps-container,
     .features-grid,
+    .lots-grid,
     .pricing-grid {
         grid-template-columns: 1fr;
     }
 
-    .filter-bar {
-        flex-direction: column;
-    }
-
-    .filter-bar select {
-        max-width: 100%;
-    }
-
-    .form-grid {
+    .lot-toolbar {
+        display: grid;
         grid-template-columns: 1fr;
     }
 
-    .form-full {
-        grid-column: auto;
+    .lot-toolbar select,
+    .lot-toolbar a {
+        width: 100%;
     }
 
-    .booking-form {
+    .lot-image {
+        height: 200px;
+    }
+
+    .panel {
         padding: 20px;
     }
 
-    .hero {
-        padding: 65px 0;
+    .panel form {
+        grid-template-columns: 1fr;
+        gap: 16px;
     }
 
-    .hero h1 {
-        font-size: 36px;
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
     }
 
-    .lot-bottom {
-        align-items: flex-start;
+    .footer-bottom {
+        flex-direction: column;
     }
+
+    .cta {
+        padding: 60px 20px;
+    }
+
 }
 
-/* =====================================
-   ACCESSIBILITY
-===================================== */
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-summary:focus-visible {
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-stats {
+        gap: 15px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .lot-actions {
+        flex-direction: column;
+    }
+
+}
+
+
+/* ================= ACCESSIBILITY ================= */
+
+:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
 }
 
-@media(prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
         scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<!-- NAVBAR -->
-<header class="navbar">
-    <div class="container nav-content">
-
-        <a href="#home" class="logo">SK Parking.</a>
-
-        <nav class="nav-links" id="nav-links">
-            <a href="#home">Home</a>
-            <a href="#lots">Parking Lots</a>
-            <a href="#features">Features</a>
-            <a href="#booking">Book Now</a>
-            <a href="#history">History</a>
-        </nav>
-
-        <div class="nav-actions">
-            <button class="theme-toggle" id="theme-toggle"
-                type="button" aria-label="Switch theme">🌙</button>
-
-            <button class="menu-toggle" id="menu-toggle"
-                type="button" aria-label="Open menu"
-                aria-expanded="false">☰</button>
-        </div>
-
-    </div>
-</header>
-
-<!-- HERO -->
-<section class="hero" id="home">
-    <div class="container hero-content">
-
-        <span class="hero-tag">🚗 Smart Parking Made Simple</span>
-
-        <h1>
-            Find Your Perfect
-            <span class="gradient-text">Parking Space</span>
-        </h1>
-
-        <p>
-            Discover available parking spaces, compare prices,
-            and reserve your parking spot easily with SK Parking.
-        </p>
-
-        <a href="#lots" class="btn">Explore Parking</a>
-
-        <div class="search-box">
-
-            <input type="text" id="parking-location"
-                placeholder="Search location..." aria-label="Search location">
-
-            <select id="vehicle-filter" aria-label="Filter vehicle">
-                <option value="all">All Vehicles</option>
-                <option value="Car">Car</option>
-                <option value="Bike">Bike</option>
-            </select>
-
-            <button class="btn" id="search-parking" type="button">
-                Search
-            </button>
-
-        </div>
-    </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section>
-    <div class="container">
-
-        <h2 class="section-title">How It Works</h2>
-        <p class="section-desc">Book your parking in three simple steps.</p>
-
-        <div class="steps-grid">
-
-            <div class="step-card">
-                <div class="step-icon">📍</div>
-                <h3>Find Location</h3>
-                <p>Search for available parking spaces near your destination.</p>
-            </div>
-
-            <div class="step-card">
-                <div class="step-icon">🅿️</div>
-                <h3>Select Parking</h3>
-                <p>Choose your preferred parking location and vehicle type.</p>
-            </div>
-
-            <div class="step-card">
-                <div class="step-icon">✅</div>
-                <h3>Confirm Booking</h3>
-                <p>Enter your details and save your parking reservation.</p>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- PARKING LOTS -->
-<section class="lots" id="lots">
-    <div class="container">
-
-        <h2 class="section-title">Available Parking Lots</h2>
-        <p class="section-desc">Choose a parking space that suits your needs.</p>
-
-        <div class="filter-bar">
-
-            <select id="price-filter" aria-label="Filter by price">
-                <option value="all">All Prices</option>
-                <option value="low">Below ₹50</option>
-                <option value="high">₹50 and Above</option>
-            </select>
-
-            <select id="sort-parking" aria-label="Sort parking">
-                <option value="default">Sort By</option>
-                <option value="low-high">Price: Low to High</option>
-                <option value="high-low">Price: High to Low</option>
-            </select>
-
-        </div>
-
-        <div class="lots-grid" id="lots-grid">
-
-            <article class="lot-card"
-                data-location="mg road underground coimbatore"
-                data-vehicle="car bike"
-                data-price="40"
-                data-available="34">
-
-                <div class="lot-image">🅿️</div>
-
-                <div class="lot-content">
-                    <h3>MG Road Underground</h3>
-                    <p class="lot-location">📍 MG Road, Coimbatore</p>
-
-                    <div class="lot-info">
-                        <span class="available">● 34 Available</span>
-                        <span>🚗 Car / Bike</span>
-                    </div>
-
-                    <div class="lot-bottom">
-                        <span class="price">₹40 / hr</span>
-                        <button class="btn book-lot"
-                            type="button"
-                            data-lot="MG Road Underground">
-                            Book Now
-                        </button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="lot-card"
-                data-location="gandhipuram coimbatore"
-                data-vehicle="car bike"
-                data-price="60"
-                data-available="18">
-
-                <div class="lot-image">🚘</div>
-
-                <div class="lot-content">
-                    <h3>Gandhipuram Multi-Level</h3>
-                    <p class="lot-location">📍 Gandhipuram, Coimbatore</p>
-
-                    <div class="lot-info">
-                        <span class="available">● 18 Available</span>
-                        <span>🚗 Car / Bike</span>
-                    </div>
-
-                    <div class="lot-bottom">
-                        <span class="price">₹60 / hr</span>
-                        <button class="btn book-lot"
-                            type="button"
-                            data-lot="Gandhipuram Multi-Level">
-                            Book Now
-                        </button>
-                    </div>
-                </div>
-            </article>
-
-        </div>
-
-        <p class="no-lots" id="no-lots">
-            No parking locations found.
-        </p>
-
-    </div>
-</section>
-
-<!-- FEATURES -->
-<section id="features">
-    <div class="container">
-
-        <h2 class="section-title">Why Choose SK Parking?</h2>
-        <p class="section-desc">Simple and convenient parking management.</p>
-
-        <div class="features-grid">
-
-            <div class="feature-card">
-                <span>⚡</span>
-                <h3>Quick Booking</h3>
-                <p>Reserve your parking space in just a few steps.</p>
-            </div>
-
-            <div class="feature-card">
-                <span>💰</span>
-                <h3>Affordable Prices</h3>
-                <p>View parking rates before making your reservation.</p>
-            </div>
-
-            <div class="feature-card">
-                <span>📱</span>
-                <h3>Easy Access</h3>
-                <p>Use the website from desktop, tablet, or mobile.</p>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- BOOKING -->
-<section class="booking-section" id="booking">
-    <div class="container">
-
-        <h2 class="section-title">Book Your Parking</h2>
-        <p class="section-desc">Enter your details to create a demo reservation.</p>
-
-        <form class="booking-form" id="booking-form">
-
-            <div class="form-grid">
-
-                <div class="form-group form-full">
-                    <label for="booking-lot">Parking Location</label>
-
-                    <select id="booking-lot" required>
-                        <option value="">Select Parking</option>
-                        <option value="MG Road Underground">MG Road Underground</option>
-                        <option value="Gandhipuram Multi-Level">Gandhipuram Multi-Level</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="customer-name">Full Name</label>
-                    <input id="customer-name" type="text"
-                        placeholder="Enter your name"
-                        required minlength="2">
-                </div>
-
-                <div class="form-group">
-                    <label for="customer-phone">Phone Number</label>
-                    <input id="customer-phone" type="tel"
-                        placeholder="10 digit mobile number"
-                        pattern="[6-9][0-9]{9}" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="vehicle-number">Vehicle Number</label>
-                    <input id="vehicle-number" type="text"
-                        placeholder="TN 00 AB 1234" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="vehicle-type">Vehicle Type</label>
-                    <select id="vehicle-type" required>
-                        <option value="">Select Vehicle</option>
-                        <option value="Car">Car</option>
-                        <option value="Bike">Bike</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="booking-start">Booking Date</label>
-                    <input id="booking-start" type="date" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="booking-hours">Parking Hours</label>
-                    <select id="booking-hours" required>
-                        <option value="1">1 Hour</option>
-                        <option value="2">2 Hours</option>
-                        <option value="3">3 Hours</option>
-                        <option value="4">4 Hours</option>
-                        <option value="5">5 Hours</option>
-                    </select>
-                </div>
-
-                <div class="form-group form-full">
-                    <label for="msg">Additional Message</label>
-                    <textarea id="msg" rows="3"
-                        placeholder="Optional message"></textarea>
-                </div>
-
-            </div>
-
-            <button type="submit" class="btn">Confirm Booking</button>
-
-            <p class="message" id="booking-message" role="status"></p>
-
-        </form>
-    </div>
-</section>
-
-<!-- PRICING -->
-<section id="pricing">
-    <div class="container">
-
-        <h2 class="section-title">Simple Pricing</h2>
-        <p class="section-desc">Choose the plan that works for you.</p>
-
-        <div class="pricing-grid">
-
-            <div class="price-card">
-                <h3>Basic</h3>
-                <h2>₹40 <small>/ hr</small></h2>
-                <p>✔ Basic parking access</p>
-                <p>✔ Standard booking</p>
-                <p>✔ Booking history</p>
-                <a href="#booking" class="btn">Book Now</a>
-            </div>
-
-            <div class="price-card">
-                <h3>Standard</h3>
-                <h2>₹60 <small>/ hr</small></h2>
-                <p>✔ Convenient location</p>
-                <p>✔ Easy reservation</p>
-                <p>✔ Booking history</p>
-                <a href="#booking" class="btn">Book Now</a>
-            </div>
-
-            <div class="price-card">
-                <h3>Premium</h3>
-                <h2>₹100 <small>/ hr</small></h2>
-                <p>✔ Premium parking option</p>
-                <p>✔ Simple booking process</p>
-                <p>✔ Booking history</p>
-                <a href="#booking" class="btn">Book Now</a>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- HISTORY -->
-<section class="history-section" id="history">
-    <div class="container">
-
-        <h2 class="section-title">Booking History</h2>
-        <p class="section-desc">Your reservations saved in this browser.</p>
-
-        <div class="history-list" id="booking-history">
-            <p class="history-empty">No bookings yet.</p>
-        </div>
-
-        <button class="clear-btn" id="clear-history" type="button">
-            Clear History
-        </button>
-
-    </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq">
-    <div class="container">
-
-        <h2 class="section-title">Frequently Asked Questions</h2>
-        <p class="section-desc">Some common questions about parking.</p>
-
-        <div class="faq-list">
-
-            <details>
-                <summary>How can I book a parking space?</summary>
-                <p>Choose a parking location, fill in your details, and click Confirm Booking.</p>
-            </details>
-
-            <details>
-                <summary>Can I see my booking history?</summary>
-                <p>Your demo bookings are stored in your browser and shown in Booking History.</p>
-            </details>
-
-            <details>
-                <summary>Can I use this website on mobile?</summary>
-                <p>This website is designed to work on mobile, tablet, and desktop screens.</p>
-            </details>
-
-        </div>
-    </div>
-</section>
-
-<!-- CTA -->
-<section class="cta">
-    <h2>Ready to Find Your Parking Space?</h2>
-    <p>Save time and make parking easier with SK Parking.</p>
-    <a href="#lots" class="btn">Find Parking Now</a>
-</section>
-
-<!-- FOOTER -->
-<footer>
-    <div class="container">
-        <p>© 2026 SK Parking. All Rights Reserved.</p>
-        <p>Smart Parking Made Simple 🚗</p>
-    </div>
-</footer>
-
-<script>
-/* =====================================
-   THEME CHANGE + LOCAL STORAGE
-===================================== */
-
-const themeToggle = document.getElementById("theme-toggle");
-
-function applyTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-
-    try {
-        localStorage.setItem("theme", theme);
-    } catch (error) {}
-
-    themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
-
-    themeToggle.setAttribute(
-        "aria-label",
-        theme === "dark"
-            ? "Switch to light theme"
-            : "Switch to dark theme"
-    );
-}
-
-let currentTheme = "light";
-
-try {
-    const savedTheme = localStorage.getItem("theme");
-
-    if (savedTheme === "dark" || savedTheme === "light") {
-        currentTheme = savedTheme;
-    }
-} catch (error) {}
-
-applyTheme(currentTheme);
-
-themeToggle.addEventListener("click", () => {
-    currentTheme =
-        document.documentElement.dataset.theme === "dark"
-            ? "light"
-            : "dark";
-
-    applyTheme(currentTheme);
-});
-
-/* =====================================
-   MOBILE MENU
-===================================== */
-
-const menuToggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
-
-menuToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("active");
-
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.textContent = isOpen ? "✕" : "☰";
-});
-
-navLinks.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
-    });
-});
-
-/* =====================================
-   PARKING SEARCH AND FILTER
-===================================== */
-
-const locationInput = document.getElementById("parking-location");
-const vehicleFilter = document.getElementById("vehicle-filter");
-const priceFilter = document.getElementById("price-filter");
-const sortParking = document.getElementById("sort-parking");
-const lotsGrid = document.getElementById("lots-grid");
-const noLots = document.getElementById("no-lots");
-
-const parkingCards = Array.from(
-    document.querySelectorAll(".lot-card")
-);
-
-function filterParking() {
-    const location = locationInput.value.toLowerCase().trim();
-    const vehicle = vehicleFilter.value.toLowerCase();
-    const price = priceFilter.value;
-
-    parkingCards.forEach(card => {
-        const cardLocation = card.dataset.location;
-        const cardVehicle = card.dataset.vehicle;
-        const cardPrice = Number(card.dataset.price);
-
-        const locationMatch = cardLocation.includes(location);
-
-        const vehicleMatch =
-            vehicle === "all" ||
-            cardVehicle.split(" ").includes(vehicle);
-
-        const priceMatch =
-            price === "all" ||
-            (price === "low" && cardPrice < 50) ||
-            (price === "high" && cardPrice >= 50);
-
-        card.hidden = !(locationMatch && vehicleMatch && priceMatch);
-    });
-
-    const visibleCards = parkingCards.filter(card => !card.hidden);
-
-    noLots.style.display = visibleCards.length ? "none" : "block";
-}
-
-document.getElementById("search-parking").addEventListener("click", filterParking);
-vehicleFilter.addEventListener("change", filterParking);
-priceFilter.addEventListener("change", filterParking);
-
-locationInput.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-        filterParking();
-    }
-});
-
-/* =====================================
-   SORT PARKING
-===================================== */
-
-sortParking.addEventListener("change", () => {
-    const sortValue = sortParking.value;
-
-    const sortedCards = [...parkingCards].sort((a, b) => {
-        const priceA = Number(a.dataset.price);
-        const priceB = Number(b.dataset.price);
-
-        if (sortValue === "low-high") return priceA - priceB;
-        if (sortValue === "high-low") return priceB - priceA;
-
-        return parkingCards.indexOf(a) - parkingCards.indexOf(b);
-    });
-
-    sortedCards.forEach(card => lotsGrid.appendChild(card));
-
-    filterParking();
-});
-
-/* =====================================
-   BOOK NOW BUTTON
-===================================== */
-
-document.querySelectorAll(".book-lot").forEach(button => {
-    button.addEventListener("click", () => {
-        document.getElementById("booking-lot").value =
-            button.dataset.lot;
-
-        document.getElementById("booking").scrollIntoView({
-            behavior: "smooth"
-        });
-    });
-});
-
-/* =====================================
-   BOOKING HISTORY
-===================================== */
-
-const bookingForm = document.getElementById("booking-form");
-const bookingHistory = document.getElementById("booking-history");
-const bookingMessage = document.getElementById("booking-message");
-
-let bookings = [];
-
-try {
-    const savedBookings = JSON.parse(
-        localStorage.getItem("parkingBookings") || "[]"
-    );
-
-    bookings = Array.isArray(savedBookings) ? savedBookings : [];
-} catch (error) {
-    bookings = [];
-}
-
-function saveBookings() {
-    try {
-        localStorage.setItem(
-            "parkingBookings",
-            JSON.stringify(bookings)
-        );
-
-        return true;
-    } catch (error) {
-        return false;
-    }
-}
-
-function displayBookings() {
-    bookingHistory.innerHTML = "";
-
-    if (bookings.length === 0) {
-        const empty = document.createElement("p");
-        empty.className = "history-empty";
-        empty.textContent = "No bookings yet.";
-        bookingHistory.appendChild(empty);
-        return;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 
-    bookings.forEach(booking => {
-        const item = document.createElement("div");
-        item.className = "history-item";
-
-        const details = document.createElement("div");
-
-        const title = document.createElement("strong");
-        title.textContent = booking.lot;
-
-        const info = document.createElement("p");
-        info.textContent =
-            `${booking.name} | ${booking.vehicle} | ${booking.date} | ${booking.hours} hour(s)`;
-
-        const price = document.createElement("strong");
-        price.textContent = `₹${booking.total}`;
-
-        details.append(title, info);
-        item.append(details, price);
-
-        bookingHistory.appendChild(item);
-    });
 }
 
 /* =====================================
-   SUBMIT BOOKING
+   LIGHT THEME (DEFAULT)
 ===================================== */
 
-bookingForm.addEventListener("submit", event => {
-    event.preventDefault();
+:root,
+html[data-theme="light"] {
+    color-scheme: light;
 
-    const lot = document.getElementById("booking-lot").value;
-    const name = document.getElementById("customer-name").value.trim();
-    const phone = document.getElementById("customer-phone").value.trim();
-    const vehicleNumber = document.getElementById("vehicle-number").value.trim().toUpperCase();
-    const vehicle = document.getElementById("vehicle-type").value;
-    const date = document.getElementById("booking-start").value;
-    const hours = Number(document.getElementById("booking-hours").value);
-    const message = document.getElementById("msg").value.trim();
+    --bg: #FAF5FF;
+    --surface: #FFFFFF;
+    --surface-soft: #F3E8FF;
 
-    const selectedCard = parkingCards.find(card => {
-        return card.querySelector(".book-lot").dataset.lot === lot;
-    });
+    --ink: #2E1065;
+    --text: #2E1065;
+    --muted: #75658C;
 
-    if (!selectedCard) {
-        bookingMessage.textContent = "Please select a valid parking location.";
-        bookingMessage.style.color = "var(--danger)";
-        return;
-    }
+    --accent: #7C3AED;
+    --accent-hover: #6D28D9;
 
-    const pricePerHour = Number(selectedCard.dataset.price);
-    const total = pricePerHour * hours;
-
-    const booking = {
-        lot,
-        name,
-        phone,
-        vehicleNumber,
-        vehicle,
-        date,
-        hours,
-        message,
-        total
-    };
-
-    bookings.unshift(booking);
-
-    if (!saveBookings()) {
-        bookings.shift();
-        bookingMessage.textContent =
-            "Unable to save booking. Please check browser storage.";
-        bookingMessage.style.color = "var(--danger)";
-        return;
-    }
-
-    displayBookings();
-
-    bookingMessage.textContent =
-        `Booking saved successfully! Total amount: ₹${total}`;
-
-    bookingMessage.style.color = "var(--success)";
-
-    bookingForm.reset();
-    dateInput.value = localDate;
-});
+    --border: rgba(46, 16, 101, 0.12);
+    --shadow: 0 8px 25px rgba(46, 16, 101, 0.08);
+}
 
 /* =====================================
-   CLEAR BOOKING HISTORY
+   DARK THEME
 ===================================== */
 
-document.getElementById("clear-history").addEventListener("click", () => {
-    if (!bookings.length) return;
+html[data-theme="dark"] {
+    color-scheme: dark;
 
-    if (confirm("Are you sure you want to clear booking history?")) {
-        const oldBookings = [...bookings];
-        bookings = [];
+    --bg: #0F0A1F;
+    --surface: #1A1230;
+    --surface-soft: #291B43;
 
-        if (!saveBookings()) {
-            bookings = oldBookings;
-            bookingMessage.textContent = "Unable to clear history.";
-            bookingMessage.style.color = "var(--danger)";
-        }
+    --ink: #F5EFFF;
+    --text: #F5EFFF;
+    --muted: #B7A9CE;
 
-        displayBookings();
-    }
-});
+    --accent: #A78BFA;
+    --accent-hover: #8B5CF6;
+
+    --border: rgba(255, 255, 255, 0.12);
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
 
 /* =====================================
-   DATE VALIDATION
+   THEME APPLICATION
 ===================================== */
 
-const dateInput = document.getElementById("booking-start");
+html {
+    scroll-behavior: smooth;
+}
 
-const today = new Date();
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s ease, color 0.3s ease;
+}
 
-const localDate = new Date(
-    today.getTime() - today.getTimezoneOffset() * 60000
-).toISOString().split("T")[0];
+.navbar,
+.panel,
+.feature,
+.step-card,
+.lot-card,
+.pricing-card,
+.history-list,
+.faq-section details {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+    box-shadow: var(--shadow);
+    transition: background 0.3s ease, color 0.3s ease;
+}
 
-dateInput.min = localDate;
-dateInput.value = localDate;
+section:not(.hero):not(.cta) {
+    color: var(--text);
+}
 
-/* =====================================
-   INITIAL DISPLAY
-===================================== */
+.parking-search,
+.steps,
+.features,
+.lots,
+.booking,
+.pricing,
+.history-section,
+.faq-section {
+    background-color: var(--bg);
+}
 
-displayBookings();
-filterParking();
-</script>
+input,
+select,
+textarea {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
 
-</body>
-</html>
+input::placeholder {
+    color: var(--muted);
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--accent);
+}
+
+h1, h2, h3, h4, label, summary {
+    color: var(--text);
+}
+
+p,
+.muted {
+    color: var(--muted);
+}
+
+.section-tag,
+.gradient-text {
+    color: var(--accent);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+}
+
+/* Theme toggle button */
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface-soft);
+    color: var(--text);
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(15deg);
+    background: var(--accent);
+}
+
+/* Logo switching */
+
+html[data-theme="light"] .dark-logo {
+    display: none;
+}
+
+html[data-theme="dark"] .light-logo {
+    display: none;
+}
+
+/* Smooth theme transition */
+
+* {
+    transition-property: background-color, color, border-color;
+    transition-duration: 0.25s;
+}
+
