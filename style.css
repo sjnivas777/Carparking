@@ -138,6 +138,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .feature-card h3{font-size:20px;margin-bottom:8px}
 .feature-card p{color:var(--muted);font-size:15px}
 
+.garage {
+  transform: rotateX(calc(56deg + var(--my) * -8deg))
+             rotateZ(calc(-36deg + var(--mx) * 10deg));
+  animation: spin 26s linear infinite alternate;
+}
+
 /* PARKING */
 .parking-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start}
 .parking-summary{display:grid;gap:14px}
