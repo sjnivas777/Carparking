@@ -41,9 +41,9 @@
 [data-theme="dark"] {
     color-scheme: dark;
 
-    --bg: #0F0A1F;
-    --surface: #1A1230;
-    --surface-soft: #261A40;
+    --bg:#0E3B2E;
+    --surface: #071D16;
+    --surface-soft: #174D38;
 
     --text: #F5F3FF;
     --muted: #B7A9D1;
