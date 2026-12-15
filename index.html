@@ -1,19 +1,14 @@
 
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>ParkEase - Smart Parking</title>
 
     <link rel="stylesheet" href="style.css">
-
-    <script>
-        const savedTheme = localStorage.getItem("parkease-theme");
-        if (savedTheme === "dark" || savedTheme === "light") {
-            document.documentElement.dataset.theme = savedTheme;
-        }
-    </script>
 </head>
 
 <body>
@@ -27,7 +22,9 @@
                 Park<span>Ease</span>
             </a>
 
-            <button class="menu-toggle" id="menu-toggle">☰</button>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">
+                ☰
+            </button>
 
             <div class="nav-links" id="nav-links">
                 <a href="#home">Home</a>
@@ -39,8 +36,13 @@
             </div>
 
             <div class="nav-actions">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
-                <a href="#booking" class="btn btn-primary nav-book">Book Now</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    🌙
+                </button>
+
+                <a href="#booking" class="btn btn-primary nav-book">
+                    Book Now
+                </a>
             </div>
 
         </nav>
@@ -49,9 +51,11 @@
 
     <!-- HERO -->
     <section class="hero" id="home">
+
         <div class="hero-overlay"></div>
 
         <div class="container hero-content">
+
             <span class="hero-label">SMART PARKING SOLUTION</span>
 
             <h1>
@@ -71,25 +75,41 @@
             </div>
 
             <div class="hero-stats">
-                <div><h3>500+</h3><p>Parking Spaces</p></div>
-                <div><h3>10K+</h3><p>Happy Users</p></div>
-                <div><h3>24/7</h3><p>Availability</p></div>
+                <div>
+                    <h3>500+</h3>
+                    <p>Parking Spaces</p>
+                </div>
+
+                <div>
+                    <h3>10K+</h3>
+                    <p>Happy Users</p>
+                </div>
+
+                <div>
+                    <h3>24/7</h3>
+                    <p>Availability</p>
+                </div>
             </div>
+
         </div>
     </section>
 
 
     <!-- ABOUT -->
     <section class="section" id="about">
+
         <div class="container about-grid">
 
             <div class="about-image">
-                <img src="https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=1000&q=85"
-                     alt="Parking area">
+                <img
+                    src="https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=1000&q=85"
+                    alt="Parking area">
             </div>
 
             <div class="about-content">
+
                 <span class="section-label">ABOUT PARKEASE</span>
+
                 <h2>Parking Made Simple and Smart</h2>
 
                 <p>
@@ -109,7 +129,10 @@
                     <li>✓ Simple booking management</li>
                 </ul>
 
-                <a href="#features" class="btn btn-primary">Explore Features</a>
+                <a href="#features" class="btn btn-primary">
+                    Explore Features
+                </a>
+
             </div>
 
         </div>
@@ -118,12 +141,17 @@
 
     <!-- FEATURES -->
     <section class="section features-section" id="features">
+
         <div class="container">
 
             <div class="section-heading">
+
                 <span class="section-label">OUR FEATURES</span>
+
                 <h2>Why Choose ParkEase?</h2>
+
                 <p>Everything you need for a better parking experience.</p>
+
             </div>
 
             <div class="features-grid">
@@ -153,53 +181,70 @@
                 </article>
 
             </div>
+
         </div>
     </section>
 
 
     <!-- PARKING -->
     <section class="section" id="parking">
+
         <div class="container">
 
             <div class="section-heading">
+
                 <span class="section-label">PARKING AVAILABILITY</span>
+
                 <h2>Select Your Parking Slot</h2>
+
                 <p>Choose an available parking space.</p>
+
             </div>
 
             <div class="parking-summary">
+
                 <div class="summary-card">
                     <span class="available-dot"></span>
-                    <div><h3 id="available-count">8</h3><p>Available</p></div>
+                    <div>
+                        <h3 id="available-count">8</h3>
+                        <p>Available</p>
+                    </div>
                 </div>
 
                 <div class="summary-card">
                     <span class="occupied-dot"></span>
-                    <div><h3 id="occupied-count">3</h3><p>Occupied</p></div>
+                    <div>
+                        <h3 id="occupied-count">3</h3>
+                        <p>Occupied</p>
+                    </div>
                 </div>
 
                 <div class="summary-card">
                     <span class="closed-dot"></span>
-                    <div><h3>1</h3><p>Closed</p></div>
+                    <div>
+                        <h3>1</h3>
+                        <p>Closed</p>
+                    </div>
                 </div>
+
             </div>
 
             <div class="parking-lot">
 
-                <button class="parking-slot available" data-slot="A1">A1</button>
-                <button class="parking-slot occupied" disabled>A2</button>
-                <button class="parking-slot available" data-slot="A3">A3</button>
-                <button class="parking-slot available" data-slot="A4">A4</button>
+                <button type="button" class="parking-slot available" data-slot="A1">A1</button>
+                <button type="button" class="parking-slot occupied" disabled>A2</button>
+                <button type="button" class="parking-slot available" data-slot="A3">A3</button>
+                <button type="button" class="parking-slot available" data-slot="A4">A4</button>
 
-                <button class="parking-slot available" data-slot="B1">B1</button>
-                <button class="parking-slot available" data-slot="B2">B2</button>
-                <button class="parking-slot occupied" disabled>B3</button>
-                <button class="parking-slot available" data-slot="B4">B4</button>
+                <button type="button" class="parking-slot available" data-slot="B1">B1</button>
+                <button type="button" class="parking-slot available" data-slot="B2">B2</button>
+                <button type="button" class="parking-slot occupied" disabled>B3</button>
+                <button type="button" class="parking-slot available" data-slot="B4">B4</button>
 
-                <button class="parking-slot available" data-slot="C1">C1</button>
-                <button class="parking-slot occupied" disabled>C2</button>
-                <button class="parking-slot available" data-slot="C3">C3</button>
-                <button class="parking-slot closed" disabled>C4</button>
+                <button type="button" class="parking-slot available" data-slot="C1">C1</button>
+                <button type="button" class="parking-slot occupied" disabled>C2</button>
+                <button type="button" class="parking-slot available" data-slot="C3">C3</button>
+                <button type="button" class="parking-slot closed" disabled>C4</button>
 
             </div>
 
@@ -220,12 +265,17 @@
 
     <!-- BOOKING -->
     <section class="section booking-section" id="booking">
+
         <div class="container">
 
             <div class="section-heading">
+
                 <span class="section-label">RESERVE YOUR SPACE</span>
+
                 <h2>Book Your Parking Slot</h2>
+
                 <p>Enter your details to reserve your parking space.</p>
+
             </div>
 
             <form class="booking-form" id="booking-form">
@@ -233,37 +283,40 @@
                 <div class="form-grid">
 
                     <div class="form-group">
-                        <label>Full Name</label>
-                        <input type="text" id="customer-name" placeholder="Enter your name" required>
+                        <label for="customer-name">Full Name</label>
+                        <input type="text" id="customer-name"
+                            placeholder="Enter your name" required>
                     </div>
 
                     <div class="form-group">
-                        <label>Email Address</label>
-                        <input type="email" id="customer-email" placeholder="Enter your email" required>
+                        <label for="customer-email">Email Address</label>
+                        <input type="email" id="customer-email"
+                            placeholder="Enter your email" required>
                     </div>
 
                     <div class="form-group">
-                        <label>Vehicle Number</label>
-                        <input type="text" id="vehicle-number" placeholder="TN 00 AB 0000" required>
+                        <label for="vehicle-number">Vehicle Number</label>
+                        <input type="text" id="vehicle-number"
+                            placeholder="TN 00 AB 0000" required>
                     </div>
 
                     <div class="form-group">
-                        <label>Vehicle Type</label>
+                        <label for="vehicle-type">Vehicle Type</label>
                         <select id="vehicle-type" required>
                             <option value="">Select vehicle</option>
-                            <option>Car</option>
-                            <option>Bike</option>
-                            <option>SUV</option>
+                            <option value="Car">Car</option>
+                            <option value="Bike">Bike</option>
+                            <option value="SUV">SUV</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label>Booking Date</label>
+                        <label for="booking-date">Booking Date</label>
                         <input type="date" id="booking-date" required>
                     </div>
 
                     <div class="form-group">
-                        <label>Duration</label>
+                        <label for="booking-hours">Duration</label>
                         <select id="booking-hours" required>
                             <option value="">Select duration</option>
                             <option value="1">1 Hour</option>
@@ -275,9 +328,9 @@
                     </div>
 
                     <div class="form-group full-width">
-                        <label>Selected Parking Slot</label>
+                        <label for="selected-slot">Selected Parking Slot</label>
                         <input type="text" id="selected-slot"
-                               placeholder="Select a slot above" readonly required>
+                            placeholder="Select a slot above" readonly required>
                     </div>
 
                 </div>
@@ -289,113 +342,164 @@
                 <p id="booking-message" class="booking-message"></p>
 
             </form>
+
         </div>
     </section>
 
 
     <!-- PRICING -->
     <section class="section" id="pricing">
+
         <div class="container">
 
             <div class="section-heading">
+
                 <span class="section-label">OUR PRICING</span>
+
                 <h2>Simple Parking Plans</h2>
+
                 <p>Choose the right plan for your parking needs.</p>
+
             </div>
 
             <div class="pricing-grid">
 
                 <article class="pricing-card">
+
                     <h3>Starter</h3>
                     <p>For occasional parking</p>
+
                     <h2>₹30 <small>/ hour</small></h2>
+
                     <ul>
                         <li>✓ Basic parking access</li>
                         <li>✓ Easy booking</li>
                         <li>✓ Standard support</li>
                     </ul>
+
                     <a href="#booking" class="btn btn-outline">Choose Plan</a>
+
                 </article>
 
                 <article class="pricing-card popular">
+
                     <span class="popular-label">POPULAR</span>
+
                     <h3>Growth</h3>
                     <p>For regular customers</p>
+
                     <h2>₹999 <small>/ month</small></h2>
+
                     <ul>
                         <li>✓ Priority parking access</li>
                         <li>✓ Flexible booking</li>
                         <li>✓ Customer support</li>
                     </ul>
+
                     <a href="#booking" class="btn btn-primary">Choose Plan</a>
+
                 </article>
 
                 <article class="pricing-card">
+
                     <h3>Premium</h3>
                     <p>For frequent parking</p>
+
                     <h2>₹9,999 <small>/ year</small></h2>
+
                     <ul>
                         <li>✓ Premium parking access</li>
                         <li>✓ Flexible reservations</li>
                         <li>✓ Priority support</li>
                     </ul>
+
                     <a href="#booking" class="btn btn-outline">Choose Plan</a>
+
                 </article>
 
             </div>
+
         </div>
     </section>
 
 
     <!-- CONTACT -->
     <section class="section contact-section" id="contact">
+
         <div class="container">
 
             <div class="section-heading">
+
                 <span class="section-label">GET IN TOUCH</span>
+
                 <h2>Contact Us</h2>
+
                 <p>Have questions? We are happy to help.</p>
+
             </div>
 
             <div class="contact-grid">
 
                 <div class="contact-info">
+
                     <h3>Let's Talk About Parking</h3>
+
                     <p>Contact our team for assistance.</p>
 
                     <div class="contact-item">
                         <span>📧</span>
-                        <div><h4>Email</h4><p>support@parkease.com</p></div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>support@parkease.com</p>
+                        </div>
                     </div>
 
                     <div class="contact-item">
                         <span>📞</span>
-                        <div><h4>Phone</h4><p>+91 98765 43210</p></div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 98765 43210</p>
+                        </div>
                     </div>
 
                     <div class="contact-item">
                         <span>📍</span>
-                        <div><h4>Location</h4><p>Salem, Tamil Nadu, India</p></div>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Salem, Tamil Nadu, India</p>
+                        </div>
                     </div>
+
                 </div>
 
                 <form class="contact-form" id="contact-form">
-                    <input type="text" id="contact-name" placeholder="Your Name" required>
-                    <input type="email" id="contact-email" placeholder="Your Email" required>
-                    <textarea id="contact-message" placeholder="Your Message" rows="5" required></textarea>
 
-                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <input type="text" id="contact-name"
+                        placeholder="Your Name" required>
+
+                    <input type="email" id="contact-email"
+                        placeholder="Your Email" required>
+
+                    <textarea id="contact-message"
+                        placeholder="Your Message" rows="5" required></textarea>
+
+                    <button type="submit" class="btn btn-primary">
+                        Send Message
+                    </button>
 
                     <p id="contact-status"></p>
+
                 </form>
 
             </div>
+
         </div>
     </section>
 
 
     <!-- FOOTER -->
     <footer class="footer">
+
         <div class="container footer-content">
 
             <div>
@@ -403,6 +507,7 @@
                     <span class="logo-icon">P</span>
                     Park<span>Ease</span>
                 </a>
+
                 <p>Smart parking for a smarter journey.</p>
             </div>
 
@@ -418,8 +523,11 @@
         <div class="copyright">
             <p>© <span id="year"></span> ParkEase. All Rights Reserved.</p>
         </div>
+
     </footer>
 
+    <!-- JAVASCRIPT: Load after HTML -->
     <script src="script.js"></script>
+
 </body>
 </html>
