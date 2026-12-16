@@ -1,51 +1,21 @@
 (function () {
   "use strict";
 
-  console.log("SK PARKING JAVASCRIPT LOADED");
-
-document.addEventListener("DOMContentLoaded", function () {
-    const themeButton = document.getElementById("theme-toggle");
-
-    if (!themeButton) {
-        console.error("Theme button not found!");
-        return;
-    }
-
-    themeButton.addEventListener("click", function () {
-        const currentTheme = document.documentElement.getAttribute("data-theme");
-
-        const newTheme = currentTheme === "dark" ? "light" : "dark";
-
-        document.documentElement.setAttribute("data-theme", newTheme);
-
-        localStorage.setItem("sk-theme", newTheme);
-
-        console.log("Theme changed:", newTheme);
-    });
-});
-  // ==========================================
-  // SK PARKING - COMPLETE JAVASCRIPT
-  // ==========================================
-
   const root = document.documentElement;
 
-  // ---------- THEME TOGGLE ----------
+  // ---------- THEME ----------
 
   const themeBtn = document.getElementById("theme-toggle");
 
   function setTheme(theme) {
     const selectedTheme = theme === "light" ? "light" : "dark";
-
     root.setAttribute("data-theme", selectedTheme);
 
     if (themeBtn) {
       themeBtn.textContent = selectedTheme === "dark" ? "☀️" : "🌙";
-
       themeBtn.setAttribute(
         "aria-label",
-        selectedTheme === "dark"
-          ? "Switch to light mode"
-          : "Switch to dark mode"
+        selectedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"
       );
     }
 
@@ -57,10 +27,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   let savedTheme = "dark";
-
   try {
     const storedTheme = localStorage.getItem("sk-theme");
-
     if (storedTheme === "light" || storedTheme === "dark") {
       savedTheme = storedTheme;
     }
@@ -72,8 +40,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
-      const currentTheme = root.getAttribute("data-theme");
-      setTheme(currentTheme === "dark" ? "light" : "dark");
+      const current = root.getAttribute("data-theme");
+      setTheme(current === "dark" ? "light" : "dark");
     });
   }
 
@@ -85,13 +53,9 @@ document.addEventListener("DOMContentLoaded", function () {
   if (menuBtn && navLinks) {
     menuBtn.addEventListener("click", function () {
       const isOpen = navLinks.classList.toggle("open");
-
       menuBtn.setAttribute("aria-expanded", String(isOpen));
       menuBtn.textContent = isOpen ? "✕" : "☰";
-      menuBtn.setAttribute(
-        "aria-label",
-        isOpen ? "Close menu" : "Open menu"
-      );
+      menuBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
     });
 
     navLinks.addEventListener("click", function (event) {
@@ -107,18 +71,9 @@ document.addEventListener("DOMContentLoaded", function () {
   // ---------- PARKING DATA ----------
 
   const slots = [
-    ["A1", "available"],
-    ["A2", "occupied"],
-    ["A3", "available"],
-    ["A4", "available"],
-    ["B1", "available"],
-    ["B2", "available"],
-    ["B3", "occupied"],
-    ["B4", "available"],
-    ["C1", "available"],
-    ["C2", "occupied"],
-    ["C3", "available"],
-    ["C4", "closed"]
+    ["A1", "available"], ["A2", "occupied"], ["A3", "available"], ["A4", "available"],
+    ["B1", "available"], ["B2", "available"], ["B3", "occupied"], ["B4", "available"],
+    ["C1", "available"], ["C2", "occupied"], ["C3", "available"], ["C4", "closed"]
   ];
 
   let selected = null;
@@ -126,35 +81,20 @@ document.addEventListener("DOMContentLoaded", function () {
   const lot = document.getElementById("parking-lot");
   const slotInput = document.getElementById("selected-slot");
   const selectedMsg = document.getElementById("selected-message");
+  const floor = document.getElementById("floor");
+
+  const colors = ["#2EE6C5", "#8B6CFF", "#FFB547", "#FF6B8A", "#5AC8FA"];
 
   // ---------- 3D GARAGE ----------
 
-  const floor = document.getElementById("floor");
-
-  const colors = [
-    "#2EE6C5",
-    "#8B6CFF",
-    "#FFB547",
-    "#FF6B8A",
-    "#5AC8FA"
-  ];
-
   function renderGarage() {
     if (!floor) return;
-
     floor.innerHTML = "";
 
     slots.forEach(function (slot, index) {
       const bay = document.createElement("div");
-
       bay.className =
-        "bay " +
-        (slot[1] === "available"
-          ? "free"
-          : slot[1] === "closed"
-            ? "closed"
-            : "");
-
+        "bay " + (slot[1] === "available" ? "free" : slot[1] === "closed" ? "closed" : "");
       floor.appendChild(bay);
 
       if (slot[1] === "occupied") {
@@ -167,14 +107,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         for (let k = 0; k < layers; k++) {
           const layer = document.createElement("div");
-
-          layer.className =
-            "layer" + (k === layers - 1 ? " top" : "");
-
+          layer.className = "layer" + (k === layers - 1 ? " top" : "");
           layer.style.transform = "translateZ(" + (k * 3) + "px)";
           layer.style.background = color;
           layer.style.opacity = String(0.45 + k * 0.06);
-
           car.appendChild(layer);
         }
 
@@ -187,28 +123,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function renderLot() {
     if (!lot) return;
-
     lot.innerHTML = "";
 
-    const counts = {
-      available: 0,
-      occupied: 0,
-      closed: 0
-    };
+    const counts = { available: 0, occupied: 0, closed: 0 };
 
     slots.forEach(function (slot) {
       const id = slot[0];
       const status = slot[1];
-
       counts[status]++;
 
       const btn = document.createElement("button");
-
       btn.type = "button";
       btn.className = "parking-slot " + status;
       btn.textContent = id;
       btn.dataset.slot = id;
-
       btn.setAttribute("aria-label", id + ", " + status);
       btn.setAttribute("aria-pressed", String(selected === id));
 
@@ -233,16 +161,11 @@ document.addEventListener("DOMContentLoaded", function () {
   if (lot) {
     lot.addEventListener("click", function (event) {
       const btn = event.target.closest("button[data-slot]");
-
       if (!btn || btn.disabled) return;
 
-      selected = selected === btn.dataset.slot
-        ? null
-        : btn.dataset.slot;
+      selected = selected === btn.dataset.slot ? null : btn.dataset.slot;
 
-      if (slotInput) {
-        slotInput.value = selected || "";
-      }
+      if (slotInput) slotInput.value = selected || "";
 
       if (selectedMsg) {
         selectedMsg.textContent = selected
@@ -256,26 +179,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
   renderLot();
 
-  // ---------- GARAGE POINTER ANIMATION ----------
+  // ---------- GARAGE POINTER TILT ----------
 
   const scene = document.getElementById("scene");
 
   if (scene && window.matchMedia("(pointer: fine)").matches) {
     scene.addEventListener("pointermove", function (event) {
       const rect = scene.getBoundingClientRect();
-
       const x = (event.clientX - rect.left) / rect.width - 0.5;
       const y = (event.clientY - rect.top) / rect.height - 0.5;
 
-      scene.style.setProperty(
-        "--tilt-x",
-        (x * 10).toFixed(2) + "deg"
-      );
-
-      scene.style.setProperty(
-        "--tilt-y",
-        (y * -8).toFixed(2) + "deg"
-      );
+      scene.style.setProperty("--tilt-x", (x * 10).toFixed(2) + "deg");
+      scene.style.setProperty("--tilt-y", (y * -8).toFixed(2) + "deg");
     });
 
     scene.addEventListener("pointerleave", function () {
@@ -289,7 +204,6 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-tilt]").forEach(function (card) {
     card.addEventListener("pointermove", function (event) {
       const rect = card.getBoundingClientRect();
-
       const x = (event.clientX - rect.left) / rect.width - 0.5;
       const y = (event.clientY - rect.top) / rect.height - 0.5;
 
@@ -311,10 +225,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function localISODate(date) {
     const offset = date.getTimezoneOffset() * 60000;
-
-    return new Date(date.getTime() - offset)
-      .toISOString()
-      .slice(0, 10);
+    return new Date(date.getTime() - offset).toISOString().slice(0, 10);
   }
 
   if (dateInput) {
@@ -360,9 +271,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      const reference =
-        "SK-" + Math.random().toString(36).slice(2, 7).toUpperCase();
-
+      const reference = "SK-" + Math.random().toString(36).slice(2, 7).toUpperCase();
       const bookedSlot = selected;
 
       slots.forEach(function (slot) {
@@ -376,8 +285,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (slotInput) slotInput.value = "";
 
       if (selectedMsg) {
-        selectedMsg.textContent =
-          "Slot " + bookedSlot + " is now reserved for you.";
+        selectedMsg.textContent = "Slot " + bookedSlot + " is now reserved for you.";
       }
 
       if (bookingMsg) {
@@ -411,16 +319,14 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!contactForm.checkValidity()) {
         if (status) {
           status.style.color = "var(--danger)";
-          status.textContent =
-            "Please fill in all fields with valid details.";
+          status.textContent = "Please fill in all fields with valid details.";
         }
         return;
       }
 
       if (status) {
         status.style.color = "";
-        status.textContent =
-          "Thanks! Our team will get back to you shortly.";
+        status.textContent = "Thanks! Our team will get back to you shortly.";
       }
 
       contactForm.reset();
@@ -430,7 +336,6 @@ document.addEventListener("DOMContentLoaded", function () {
   // ---------- FOOTER YEAR ----------
 
   const year = document.getElementById("year");
-
   if (year) {
     year.textContent = new Date().getFullYear();
   }

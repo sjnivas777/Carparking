@@ -1,21 +1,29 @@
-
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-
   <title>SK Parking</title>
-
   <meta name="description" content="SK - Smart Parking Management and Online Parking Reservation System">
+
+  <!-- Apply saved theme before first paint to avoid a light/dark flash -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("sk-theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="./style.css">
   <script src="./script.js" defer></script>
-  
 </head>
 
 <body>
@@ -24,13 +32,12 @@
   <nav class="navbar container" aria-label="Main">
 
     <a href="#home" class="logo logo-only" aria-label="SK Parking home">
+      <!-- File names are case-sensitive on Vercel. Make sure these match your /img files exactly. -->
       <img src="./img/Dark.png" class="logo-img light-logo" alt="SK Parking logo">
       <img src="./img/Light.png" class="logo-img dark-logo" alt="SK Parking logo">
     </a>
 
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
-      ☰
-    </button>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
 
     <div class="nav-links" id="nav-links">
       <a href="#home">Home</a>
@@ -71,20 +78,9 @@
         </div>
 
         <div class="hero-stats">
-          <div>
-            <h3>500+</h3>
-            <p>Parking Spaces</p>
-          </div>
-
-          <div>
-            <h3>10K+</h3>
-            <p>Happy Users</p>
-          </div>
-
-          <div>
-            <h3>24/7</h3>
-            <p>Availability</p>
-          </div>
+          <div><h3>500+</h3><p>Parking Spaces</p></div>
+          <div><h3>10K+</h3><p>Happy Users</p></div>
+          <div><h3>24/7</h3><p>Availability</p></div>
         </div>
       </div>
 
@@ -114,17 +110,10 @@
       <div class="about-content">
         <span class="eyebrow">About SK</span>
 
-        <h2 style="font-size:clamp(30px,4vw,44px);margin-bottom:18px">
-          Parking Made Simple and Smart
-        </h2>
+        <h2 style="font-size:clamp(30px,4vw,44px);margin-bottom:18px">Parking Made Simple and Smart</h2>
 
-        <p>
-          SK is a smart parking management platform designed to make parking easier and faster.
-        </p>
-
-        <p>
-          Find available parking spaces, reserve your spot and manage your bookings conveniently.
-        </p>
+        <p>SK is a smart parking management platform designed to make parking easier and faster.</p>
+        <p>Find available parking spaces, reserve your spot and manage your bookings conveniently.</p>
 
         <ul class="about-list">
           <li>Easy online parking reservation</li>
@@ -150,7 +139,6 @@
       </div>
 
       <div class="features-grid">
-
         <article class="feature-card" data-tilt>
           <div class="feature-icon">📍</div>
           <h3>Find Parking</h3>
@@ -174,8 +162,8 @@
           <h3>Flexible Plans</h3>
           <p>Choose a parking plan that suits your requirements.</p>
         </article>
-
       </div>
+
     </div>
   </section>
 
@@ -207,32 +195,22 @@
         </div>
 
         <div class="parking-summary">
-
           <div class="summary-card">
             <span class="dot available"></span>
-            <div>
-              <h3 id="available-count">0</h3>
-              <p>Available</p>
-            </div>
+            <div><h3 id="available-count">0</h3><p>Available</p></div>
           </div>
 
           <div class="summary-card">
             <span class="dot occupied"></span>
-            <div>
-              <h3 id="occupied-count">0</h3>
-              <p>Occupied</p>
-            </div>
+            <div><h3 id="occupied-count">0</h3><p>Occupied</p></div>
           </div>
 
           <div class="summary-card">
             <span class="dot closed"></span>
-            <div>
-              <h3 id="closed-count">0</h3>
-              <p>Closed</p>
-            </div>
+            <div><h3 id="closed-count">0</h3><p>Closed</p></div>
           </div>
-
         </div>
+
       </div>
     </div>
   </section>
@@ -248,7 +226,6 @@
       </div>
 
       <form class="booking-form" id="booking-form" novalidate>
-
         <div class="form-grid">
 
           <div class="form-group">
@@ -299,13 +276,11 @@
 
         </div>
 
-        <button type="submit" class="btn btn-primary submit-btn">
-          Confirm Booking
-        </button>
+        <button type="submit" class="btn btn-primary submit-btn">Confirm Booking</button>
 
         <p id="booking-message" class="booking-message" role="status"></p>
-
       </form>
+
     </div>
   </section>
 
@@ -380,26 +355,17 @@
 
           <div class="contact-item">
             <span>📧</span>
-            <div>
-              <h4>Email</h4>
-              <p>support@SK.com</p>
-            </div>
+            <div><h4>Email</h4><p>support@sk.com</p></div>
           </div>
 
           <div class="contact-item">
             <span>📞</span>
-            <div>
-              <h4>Phone</h4>
-              <p>+91 98765 43210</p>
-            </div>
+            <div><h4>Phone</h4><p>+91 98765 43210</p></div>
           </div>
 
           <div class="contact-item">
             <span>📍</span>
-            <div>
-              <h4>Location</h4>
-              <p>Salem, Tamil Nadu, India</p>
-            </div>
+            <div><h4>Location</h4><p>Salem, Tamil Nadu, India</p></div>
           </div>
         </div>
 
@@ -431,7 +397,6 @@
             <path d="M22.5 27.5l3.2-7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/>
           </svg>
         </span>
-
         <span>Park<span class="alt">ing</span></span>
       </a>
 
@@ -448,12 +413,8 @@
 
   </div>
 
-  <p class="copyright">
-    © <span id="year"></span> SK Parking. All Rights Reserved.
-  </p>
+  <p class="copyright">© <span id="year"></span> SK Parking. All Rights Reserved.</p>
 </footer>
-
-<script src="./script.js" defer></script>
 
 </body>
 </html>
