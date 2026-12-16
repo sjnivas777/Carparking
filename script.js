@@ -1,6 +1,28 @@
 (function () {
   "use strict";
 
+  console.log("SK PARKING JAVASCRIPT LOADED");
+
+document.addEventListener("DOMContentLoaded", function () {
+    const themeButton = document.getElementById("theme-toggle");
+
+    if (!themeButton) {
+        console.error("Theme button not found!");
+        return;
+    }
+
+    themeButton.addEventListener("click", function () {
+        const currentTheme = document.documentElement.getAttribute("data-theme");
+
+        const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+        document.documentElement.setAttribute("data-theme", newTheme);
+
+        localStorage.setItem("sk-theme", newTheme);
+
+        console.log("Theme changed:", newTheme);
+    });
+});
   // ==========================================
   // SK PARKING - COMPLETE JAVASCRIPT
   // ==========================================
